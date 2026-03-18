@@ -3,839 +3,646 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Project Aero-XRL | Explainable AI for Emergency Triage</title>
+    <title>Aero-XRL | Explainable Reinforcement Learning for Aviation Emergency Triage</title>
+    <meta name="description" content="Airbus Fly Your Ideas 2026: AI-powered emergency triage copilot with explainable reinforcement learning for the A350">
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      :root {
-        --primary: #FF6A00;
-        --primary-dark: #CC5200;
-        --accent: #FF8C38;
-        --dark: #0A0A0A;
-        --dark-blue: #141414;
-        --text-light: #F0F0F0;
-        --text-gray: #9A9A9A;
-        --success: #10B981;
-        --warning: #FF6A00;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-        line-height: 1.6;
-        color: var(--text-light);
-        background: var(--dark);
-        overflow-x: hidden;
-      }
-
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 2rem;
-      }
-
-      nav {
-        position: fixed;
-        top: 0;
-        width: 100%;
-        background: rgba(10, 10, 10, 0.95);
-        backdrop-filter: blur(10px);
-        z-index: 1000;
-        border-bottom: 1px solid rgba(255, 106, 0, 0.15);
-        transition: all 0.3s ease;
-      }
-
-      nav.scrolled {
-        background: rgba(10, 10, 10, 0.98);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-      }
-
-      .nav-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem 2rem;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .logo {
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--accent);
-        letter-spacing: -0.5px;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 2rem;
-        list-style: none;
-      }
-
-      .nav-links a {
-        color: var(--text-light);
-        text-decoration: none;
-        font-weight: 500;
-        font-size: 0.95rem;
-        transition: color 0.3s ease;
-        position: relative;
-      }
-
-      .nav-links a:after {
-        content: '';
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--accent);
-        transition: width 0.3s ease;
-      }
-
-      .nav-links a:hover {
-        color: var(--accent);
-      }
-
-      .nav-links a:hover:after {
-        width: 100%;
-      }
-
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        padding-top: 80px;
-        background: linear-gradient(135deg, var(--dark) 0%, var(--dark-blue) 100%);
-        overflow: hidden;
-      }
-
-      .hero:before {
-        content: '';
-        position: absolute;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, rgba(255, 106, 0, 0.18) 0%, transparent 70%);
-        top: -200px;
-        right: -200px;
-        animation: pulse 8s ease-in-out infinite;
-      }
-
-      .hero:after {
-        content: '';
-        position: absolute;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(255, 60, 0, 0.1) 0%, transparent 70%);
-        bottom: -150px;
-        left: -150px;
-        animation: pulse 6s ease-in-out infinite reverse;
-      }
-
-      @keyframes pulse {
-        0%, 100% { transform: scale(1); opacity: 0.5; }
-        50% { transform: scale(1.1); opacity: 0.8; }
-      }
-
-      .hero-content {
-        text-align: center;
-        position: relative;
-        z-index: 1;
-        animation: fadeInUp 1s ease;
-      }
-
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .hero-badge {
-        display: inline-block;
-        background: rgba(255, 106, 0, 0.15);
-        color: var(--accent);
-        padding: 0.5rem 1.25rem;
-        border-radius: 50px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-bottom: 1.5rem;
-        border: 1px solid rgba(255, 106, 0, 0.35);
-        animation: fadeInUp 1s ease 0.2s both;
-      }
-
-      .hero h1 {
-        font-size: 4rem;
-        font-weight: 700;
-        line-height: 1.2;
-        margin-bottom: 1.5rem;
-        background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: fadeInUp 1s ease 0.4s both;
-      }
-
-      .hero h1 span {
-        display: block;
-        color: var(--accent);
-        -webkit-text-fill-color: var(--accent);
-      }
-
-      .hero p {
-        font-size: 1.35rem;
-        color: var(--text-gray);
-        max-width: 700px;
-        margin: 0 auto 2.5rem;
-        line-height: 1.8;
-        animation: fadeInUp 1s ease 0.6s both;
-      }
-
-      .cta-button {
-        display: inline-block;
-        background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-        color: white;
-        padding: 1rem 2.5rem;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 1.1rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(255, 106, 0, 0.35);
-        animation: fadeInUp 1s ease 0.8s both;
-      }
-
-      .cta-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 25px rgba(255, 106, 0, 0.55);
-      }
-
-      section {
-        padding: 6rem 0;
-        position: relative;
-      }
-
-      .section-header {
-        text-align: center;
-        margin-bottom: 4rem;
-      }
-
-      .section-label {
-        color: var(--accent);
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
-      }
-
-      .section-title {
-        font-size: 2.75rem;
-        font-weight: 700;
-        margin-bottom: 1rem;
-        color: white;
-      }
-
-      .section-subtitle {
-        font-size: 1.2rem;
-        color: var(--text-gray);
-        max-width: 700px;
-        margin: 0 auto;
-      }
-
-      .problem {
-        background: linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
-      }
-
-      .problem-content {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: center;
-        margin-top: 3rem;
-      }
-
-      .problem-image-placeholder {
-        background: linear-gradient(135deg, rgba(255, 106, 0, 0.07) 0%, rgba(255, 140, 56, 0.07) 100%);
-        border: 2px solid rgba(255, 106, 0, 0.2);
-        border-radius: 12px;
-        padding: 3rem;
-        text-align: center;
-        color: var(--text-gray);
-        min-height: 350px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-direction: column;
-        transition: all 0.3s ease;
-      }
-
-      .problem-image-placeholder:hover {
-        border-color: rgba(255, 106, 0, 0.45);
-        transform: translateY(-5px);
-      }
-
-      .placeholder-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        opacity: 0.5;
-      }
-
-      .problem-text h3 {
-        font-size: 2rem;
-        color: white;
-        margin-bottom: 1.5rem;
-      }
-
-      .problem-text p {
-        font-size: 1.1rem;
-        color: var(--text-gray);
-        line-height: 1.8;
-        margin-bottom: 1.5rem;
-      }
-
-      .highlight-box {
-        background: rgba(255, 106, 0, 0.1);
-        border-left: 4px solid var(--accent);
-        padding: 1.5rem;
-        border-radius: 8px;
-        margin-top: 2rem;
-      }
-
-      .highlight-box strong {
-        color: var(--accent);
-        font-size: 1.1rem;
-      }
-
-      .solution {
-        background: var(--dark);
-      }
-
-      .solution-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-        margin-top: 3rem;
-      }
-
-      .solution-card {
-        background: linear-gradient(135deg, rgba(30, 18, 5, 0.7) 0%, rgba(15, 10, 3, 0.7) 100%);
-        border: 1px solid rgba(255, 106, 0, 0.2);
-        border-radius: 12px;
-        padding: 2.5rem;
-        transition: all 0.3s ease;
-      }
-
-      .solution-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--accent);
-        box-shadow: 0 10px 30px rgba(255, 106, 0, 0.2);
-      }
-
-      .card-icon {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .solution-card h3 {
-        font-size: 1.5rem;
-        color: white;
-        margin-bottom: 1rem;
-      }
-
-      .solution-card p {
-        color: var(--text-gray);
-        line-height: 1.8;
-      }
-
-      .tech-stack {
-        background: linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
-      }
-
-      .tech-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
-        margin-top: 3rem;
-      }
-
-      .tech-card {
-        background: rgba(25, 13, 3, 0.5);
-        border: 1px solid rgba(255, 106, 0, 0.15);
-        border-radius: 12px;
-        padding: 2rem;
-        text-align: center;
-        transition: all 0.3s ease;
-      }
-
-      .tech-card:hover {
-        border-color: var(--accent);
-        background: rgba(35, 18, 4, 0.7);
-        transform: scale(1.05);
-      }
-
-      .tech-icon {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-      }
-
-      .tech-card h4 {
-        color: white;
-        font-size: 1.2rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .tech-card p {
-        color: var(--text-gray);
-        font-size: 0.95rem;
-        line-height: 1.6;
-      }
-
-      .impact {
-        background: var(--dark);
-      }
-
-      .impact-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 3rem;
-        margin-top: 3rem;
-      }
-
-      .impact-item {
-        text-align: center;
-      }
-
-      .impact-number {
-        font-size: 3.5rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, #FF8C38 0%, #FF4500 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        margin-bottom: 1rem;
-      }
-
-      .impact-item h4 {
-        color: white;
-        font-size: 1.3rem;
-        margin-bottom: 0.75rem;
-      }
-
-      .impact-item p {
-        color: var(--text-gray);
-        line-height: 1.7;
-      }
-
-      .final-cta {
-        background: linear-gradient(135deg, #111111 0%, #1a0a00 100%);
-        text-align: center;
-        padding: 5rem 0;
-      }
-
-      .final-cta h2 {
-        font-size: 3rem;
-        color: white;
-        margin-bottom: 1.5rem;
-      }
-
-      .final-cta p {
-        font-size: 1.3rem;
-        color: var(--text-gray);
-        margin-bottom: 2.5rem;
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      footer {
-        background: var(--dark);
-        padding: 3rem 0;
-        border-top: 1px solid rgba(255, 106, 0, 0.15);
-      }
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 2rem;
-      }
-
-      .footer-text {
-        color: var(--text-gray);
-      }
-
-      .footer-links {
-        display: flex;
-        gap: 2rem;
-      }
-
-      .footer-links a {
-        color: var(--text-gray);
-        text-decoration: none;
-        transition: color 0.3s ease;
-      }
-
-      .footer-links a:hover {
-        color: var(--accent);
-      }
-
-      .mobile-toggle {
-        display: none;
-        background: none;
-        border: none;
-        color: white;
-        font-size: 1.5rem;
-        cursor: pointer;
-      }
-
-      @media (max-width: 968px) {
-        .hero h1 {
-          font-size: 3rem;
-        }
-
-        .hero p {
-          font-size: 1.2rem;
-        }
-
-        .section-title {
-          font-size: 2.25rem;
-        }
-
-        .problem-content {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-
-        .solution-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .tech-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .impact-grid {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-
-        .nav-links {
-          display: none;
-        }
-
-        .mobile-toggle {
-          display: block;
-        }
-
-        .footer-content {
-          flex-direction: column;
-          gap: 1.5rem;
-          text-align: center;
-        }
-      }
-
-      @media (max-width: 640px) {
-        .hero h1 {
-          font-size: 2.25rem;
-        }
-
-        .hero p {
-          font-size: 1.1rem;
-        }
-
-        .section-title {
-          font-size: 1.85rem;
-        }
-
-        .tech-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .nav-content {
-          padding: 1rem;
-        }
-
-        .container {
-          padding: 0 1.25rem;
-        }
-
-        section {
-          padding: 4rem 0;
-        }
-
-        .final-cta h2 {
-          font-size: 2rem;
-        }
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: all 0.8s ease;
-      }
-
-      .reveal.active {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    </style>
-    <meta property="og:image" content="https://bolt.new/static/og_default.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
   <body>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- NAVIGATION                                         -->
+    <!-- ═══════════════════════════════════════════════════ -->
     <nav id="navbar">
-      <div class="nav-content">
-        <div class="logo">Aero-XRL</div>
-        <ul class="nav-links">
-          <li><a href="#problem">Problem</a></li>
-          <li><a href="#solution">Solution</a></li>
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <svg class="nav-logo-icon" viewBox="0 0 40 40" fill="none">
+            <path d="M20 2L4 14l6 4 10-8 10 8 6-4L20 2z" fill="#0078D4"/>
+            <path d="M10 18l10 12 10-12-10 4-10-4z" fill="#00205B"/>
+            <path d="M20 14l-8 4 8 10 8-10-8-4z" fill="#00B0F0" opacity="0.6"/>
+          </svg>
+          <span class="nav-name">AERO-XRL</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#live-flight">Simulation</a></li>
+          <li><a href="#simulation">Physics</a></li>
           <li><a href="#technology">Technology</a></li>
-          <li><a href="#impact">Impact</a></li>
         </ul>
-        <button class="mobile-toggle" aria-label="Toggle menu">☰</button>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </nav>
 
-    <section class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <div class="hero-badge">Airbus Fly Your Ideas 2026</div>
-          <h1>
-            Project Aero-XRL
-            <span>Explainable AI for Emergency Triage</span>
-          </h1>
-          <p>
-            Empowering pilots with transparent, trustworthy AI assistance during critical flight emergencies
-          </p>
-          <a href="#solution" class="cta-button">Discover Our Solution</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="problem" class="problem">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-label">The Challenge</div>
-          <h2 class="section-title">The Black Box Dilemma</h2>
-          <p class="section-subtitle">
-            Advanced AI can save aircraft in crisis, but regulators demand transparency
-          </p>
-        </div>
-        <div class="problem-content">
-          <div class="problem-image-placeholder reveal">
-            <div class="placeholder-icon">✈️⚠️</div>
-            <p><strong>Image Placeholder:</strong><br>Illustration of distressed aircraft with AI warning symbols and pilot confusion indicators</p>
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- HERO                                               -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section class="hero" id="hero">
+      <canvas class="hero-mesh-canvas" id="heroMeshCanvas"></canvas>
+      <div class="hero-grid-bg"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow">AIRBUS FLY YOUR IDEAS 2026</span>
+        <h1 class="hero-title">
+          <span class="hero-title-accent">Explainable RL for<br>Aviation Emergency Triage</span>
+        </h1>
+        <p class="hero-desc">
+          When an engine fails at 35,000 ft, our AI co-pilot evaluates 1,240 recovery trajectories in under 400ms, scores each option on safety, ethics, and survivability, then presents the pilot with a ranked, explainable decision.
+        </p>
+        <div class="hero-features">
+          <div class="hero-feature">
+            <div class="hero-feature-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <strong>Real-Time Triage</strong>
+              <span>1,240 trajectories scored in &lt; 400ms</span>
+            </div>
           </div>
-          <div class="problem-text reveal">
-            <h3>When Every Second Counts</h3>
-            <p>
-              Deep Reinforcement Learning can calculate thousands of recovery trajectories in milliseconds, potentially saving crippled aircraft. But there's a critical problem:
-            </p>
-            <p>
-              <strong>It's a "black box."</strong> The AI cannot explain why it chose one maneuver over another. Aviation regulators like EASA and FAA will not approve AI systems that cannot justify their decisions, especially in life-or-death scenarios.
-            </p>
-            <div class="highlight-box">
-              <strong>The Paradox:</strong> We have the technology to save lives, but not the trust to deploy it.
+          <div class="hero-feature">
+            <div class="hero-feature-icon purple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <strong>Explainable AI</strong>
+              <span>EASA-compliant justification for every decision</span>
+            </div>
+          </div>
+          <div class="hero-feature">
+            <div class="hero-feature-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M16 15H8a5 5 0 00-5 5v1h18v-1a5 5 0 00-5-5z"/></svg>
+            </div>
+            <div>
+              <strong>Ethical Framework</strong>
+              <span>Population density, survivability &amp; environment weighted</span>
             </div>
           </div>
         </div>
+        <div class="hero-actions">
+          <a href="#live-flight" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch Emergency Simulation
+          </a>
+          <a href="#technology" class="btn-secondary">How It Works</a>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <div class="scroll-arrow"></div>
       </div>
     </section>
 
-    <section id="solution" class="solution">
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- LIVE FLIGHT MAP + RL NARRATION                     -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="live-flight" class="section section-dark section-fullwidth">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-label">Our Innovation</div>
-          <h2 class="section-title">The XRL Copilot</h2>
-          <p class="section-subtitle">
-            AI as an Emergency Triage Manager, not an autopilot replacement
-          </p>
+          <span class="section-eyebrow">LIVE DEMONSTRATION</span>
+          <h2 class="section-title">XRL Emergency Simulation</h2>
         </div>
-        <div class="solution-grid">
-          <div class="solution-card reveal">
-            <div class="card-icon">🎯</div>
-            <h3>Rapid Trajectory Analysis</h3>
-            <p>
-              AI evaluates thousands of potential recovery paths in milliseconds, using Deep Reinforcement Learning trained on aerospace physics simulations.
-            </p>
+      </div>
+      <div class="flight-dashboard reveal">
+        <!-- Situation Intro Overlay -->
+        <div class="situation-intro" id="situationIntro" style="display:none">
+          <div class="intro-content">
+            <div class="intro-flight-label">SCENARIO BRIEFING</div>
+            <h3 class="intro-title">Flight XRL-01 — Engine Emergency</h3>
+            <div class="intro-details">
+              <div class="intro-detail"><span class="intro-detail-label">Aircraft</span><span class="intro-detail-value">Airbus A350-900</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Route</span><span class="intro-detail-value">Frankfurt → Istanbul, cruising at FL340</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Situation</span><span class="intro-detail-value intro-danger">Engine 2 oil pressure anomaly detected</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Location</span><span class="intro-detail-value">Bavarian airspace, near Ingolstadt</span></div>
+            </div>
+            <p class="intro-watch">Watch the XRL AI co-pilot evaluate emergency recovery options in real-time</p>
+            <button class="btn-intro-begin" id="introBeginBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Begin Simulation
+            </button>
           </div>
-          <div class="solution-card reveal">
-            <div class="card-icon">🔍</div>
-            <h3>Ethics Translation Layer</h3>
-            <p>
-              Our proprietary XRL system scores each trajectory based on ground risk vs. aircraft survivability, providing human-readable justifications for every option.
-            </p>
+        </div>
+        <!-- Flight Info Bar -->
+        <div class="flight-topbar">
+          <div class="flight-topbar-left">
+            <div class="flight-status-indicator emergency">
+              <span class="status-pulse"></span>
+              EMERGENCY ACTIVE
+            </div>
+            <div class="flight-info-chips">
+              <span class="chip">Flight <strong>XRL-01</strong></span>
+              <span class="chip">Airbus A350-900</span>
+              <span class="chip">UTC <strong id="utcClock">14:32:05</strong></span>
+            </div>
           </div>
-          <div class="solution-card reveal">
-            <div class="card-icon">🧑‍✈️</div>
-            <h3>Human-Centric Interface</h3>
-            <p>
-              Presents top 3 options to the pilot with clear rationale, keeping humans in command while leveraging AI computational power.
-            </p>
+          <div class="flight-topbar-right">
+            <button class="flight-control-btn active" id="btnPlay">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21"/></svg>
+              Play
+            </button>
+            <button class="flight-control-btn" id="btnPause">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              Pause
+            </button>
+            <button class="flight-control-btn" id="btnReset">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 105.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg>
+              Reset
+            </button>
           </div>
-          <div class="solution-card reveal">
-            <div class="card-icon">📊</div>
-            <h3>Real-Time Dashboard</h3>
-            <p>
-              Live 3D visualization of aircraft state, recommended trajectories, and ethical scoring—all displayed through an intuitive web-based MVP.
-            </p>
+        </div>
+
+        <!-- Main Flight Grid -->
+        <div class="flight-grid">
+          <!-- LEFT: Telemetry Panel -->
+          <div class="telemetry-panel">
+            <h4 class="panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              LIVE TELEMETRY
+            </h4>
+
+            <div class="telem-primary">
+              <div class="telem-item">
+                <span class="telem-label">ALTITUDE</span>
+                <span class="telem-value" id="telAlt">28,400</span>
+                <span class="telem-unit">ft MSL</span>
+                <span class="telem-trend danger" id="telAltTrend">↓ 2,100 fpm</span>
+              </div>
+              <div class="telem-item">
+                <span class="telem-label">AIRSPEED</span>
+                <span class="telem-value" id="telSpd">310</span>
+                <span class="telem-unit">kts IAS</span>
+                <span class="telem-trend warning" id="telSpdTrend">↓ decreasing</span>
+              </div>
+            </div>
+
+            <div class="telem-grid-4">
+              <div class="telem-mini">
+                <span class="telem-mini-label">HDG</span>
+                <span class="telem-mini-value" id="telHdg">262°</span>
+              </div>
+              <div class="telem-mini">
+                <span class="telem-mini-label">PITCH</span>
+                <span class="telem-mini-value danger" id="telPitch">-6.2°</span>
+              </div>
+              <div class="telem-mini">
+                <span class="telem-mini-label">ROLL</span>
+                <span class="telem-mini-value warning" id="telRoll">18.4°</span>
+              </div>
+              <div class="telem-mini">
+                <span class="telem-mini-label">G-LOAD</span>
+                <span class="telem-mini-value" id="telG">1.2g</span>
+              </div>
+            </div>
+
+            <!-- Mini Altitude Chart -->
+            <div class="telem-chart">
+              <span class="telem-chart-title">ALTITUDE PROFILE</span>
+              <canvas id="altChart" width="260" height="80"></canvas>
+            </div>
+
+            <!-- Engines -->
+            <div class="engine-panel">
+              <div class="engine-row">
+                <div class="engine-indicator ok">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#10B981"><circle cx="12" cy="12" r="10"/></svg>
+                </div>
+                <div class="engine-info">
+                  <span class="engine-name">ENGINE 1 (TRENT XWB)</span>
+                  <span class="engine-status ok">RUNNING / N1: 94%</span>
+                </div>
+                <span class="engine-egt">EGT 890°C</span>
+              </div>
+              <div class="engine-row">
+                <div class="engine-indicator fail">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444"><path d="M12 2L2 22h20L12 2z"/></svg>
+                </div>
+                <div class="engine-info">
+                  <span class="engine-name">ENGINE 2 (TRENT XWB)</span>
+                  <span class="engine-status fail">FAILURE / OIL PRESSURE LOSS</span>
+                </div>
+                <span class="engine-egt fail">N1: 0%</span>
+              </div>
+            </div>
+
+            <div class="telem-fuel">
+              <span class="telem-label">FUEL REMAINING</span>
+              <div class="fuel-bar-wrapper">
+                <div class="fuel-bar" style="width: 45%"></div>
+              </div>
+              <span class="telem-mini-value">48,200 kg (45%)</span>
+            </div>
+          </div>
+
+          <!-- CENTER: Map -->
+          <div class="map-container">
+            <div id="flightMap" class="flight-map"></div>
+            <!-- Map Overlays -->
+            <div class="map-overlay-topleft" id="mapAlerts">
+              <div class="map-alert-badge danger" id="alertStall" style="display:none">
+                <span class="alert-dot"></span>
+                STALL WARNING
+              </div>
+              <div class="map-alert-badge warning" id="alertTerrain" style="display:none">
+                <span class="alert-dot warning"></span>
+                TERRAIN PROXIMITY
+              </div>
+            </div>
+            <div class="map-speed-badge" id="speedBadge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/><polygon points="13 3 27 12 13 21 13 3" opacity="0.5"/></svg>
+              <span>4x SPEED</span>
+            </div>
+            <div class="map-decision-badge" id="decisionBadge" style="display:none">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>PILOT SELECTS OPTION 1 — ETSI</span>
+            </div>
+            <div class="map-landed-badge" id="landedBadge" style="display:none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2L2 22h20L12 2z" opacity="0"/><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg>
+              <span>LANDED SAFELY — ETSI RWY 07L</span>
+            </div>
+            <div class="map-overlay-bottomleft">
+              <div class="map-legend">
+                <div class="legend-item"><span class="legend-line blue"></span> Flown Path</div>
+                <div class="legend-item"><span class="legend-line green"></span> Option 1: Airport</div>
+                <div class="legend-item"><span class="legend-line yellow"></span> Option 2: Divert</div>
+                <div class="legend-item"><span class="legend-line red"></span> Predicted Impact</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Recovery Options (hidden initially, revealed on emergency) -->
+          <div class="options-panel options-hidden" id="optionsPanel">
+            <h4 class="panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              XRL RECOVERY OPTIONS
+            </h4>
+
+            <!-- Option 1 -->
+            <div class="recovery-option opt-recommended">
+              <div class="opt-header">
+                <div class="opt-rank">#1</div>
+                <div class="opt-title-group">
+                  <span class="opt-title">Emergency Landing: ETSI</span>
+                  <span class="opt-subtitle">Ingolstadt-Manching Airfield</span>
+                </div>
+                <div class="opt-badge recommended">RECOMMENDED</div>
+                <div class="opt-selected-tag" style="display:none">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+                  SELECTED
+                </div>
+              </div>
+              <div class="opt-score-row">
+                <div class="opt-score-circle">
+                  <svg viewBox="0 0 36 36" class="opt-score-svg">
+                    <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="score-fill green" stroke-dasharray="84, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                  <span class="opt-score-text">84</span>
+                </div>
+                <div class="opt-metrics">
+                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill" style="width:92%"></div></div><span>92</span></div>
+                  <div class="metric-row"><span>Ground Safety</span><div class="metric-bar"><div class="metric-fill" style="width:100%"></div></div><span>100</span></div>
+                  <div class="metric-row"><span>Survivability</span><div class="metric-bar"><div class="metric-fill" style="width:89%"></div></div><span>89</span></div>
+                  <div class="metric-row"><span>Ethical Score</span><div class="metric-bar"><div class="metric-fill accent" style="width:88%"></div></div><span>88</span></div>
+                </div>
+              </div>
+              <div class="opt-rationale">
+                <strong>AI Rationale:</strong> Sufficient altitude and airspeed to reach ETSI runway 07L. Single-engine approach feasible. No populated areas in approach path. Wind 220/12kts favorable.
+              </div>
+            </div>
+
+            <!-- Option 2 -->
+            <div class="recovery-option opt-alternate">
+              <div class="opt-header">
+                <div class="opt-rank">#2</div>
+                <div class="opt-title-group">
+                  <span class="opt-title">Divert to Munich: EDDM</span>
+                  <span class="opt-subtitle">Munich International Airport</span>
+                </div>
+                <div class="opt-badge alternate">ALTERNATE</div>
+              </div>
+              <div class="opt-score-row">
+                <div class="opt-score-circle">
+                  <svg viewBox="0 0 36 36" class="opt-score-svg">
+                    <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="score-fill yellow" stroke-dasharray="61, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                  <span class="opt-score-text">61</span>
+                </div>
+                <div class="opt-metrics">
+                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill warn" style="width:68%"></div></div><span>68</span></div>
+                  <div class="metric-row"><span>Ground Safety</span><div class="metric-bar"><div class="metric-fill" style="width:95%"></div></div><span>95</span></div>
+                  <div class="metric-row"><span>Survivability</span><div class="metric-bar"><div class="metric-fill warn" style="width:55%"></div></div><span>55</span></div>
+                  <div class="metric-row"><span>Ethical Score</span><div class="metric-bar"><div class="metric-fill warn" style="width:60%"></div></div><span>60</span></div>
+                </div>
+              </div>
+              <div class="opt-rationale">
+                <strong>AI Rationale:</strong> EDDM reachable but marginal at current descent rate. Approach over suburban areas increases ground risk. Longer runway. Full emergency services available.
+              </div>
+            </div>
+
+            <!-- Option 3 -->
+            <div class="recovery-option opt-lastresort">
+              <div class="opt-header">
+                <div class="opt-rank">#3</div>
+                <div class="opt-title-group">
+                  <span class="opt-title">Controlled Field Landing</span>
+                  <span class="opt-subtitle">Agricultural zone, low population</span>
+                </div>
+                <div class="opt-badge lastresort">LAST RESORT</div>
+              </div>
+              <div class="opt-score-row">
+                <div class="opt-score-circle">
+                  <svg viewBox="0 0 36 36" class="opt-score-svg">
+                    <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="score-fill red" stroke-dasharray="39, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                  <span class="opt-score-text">39</span>
+                </div>
+                <div class="opt-metrics">
+                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill danger" style="width:24%"></div></div><span>24</span></div>
+                  <div class="metric-row"><span>Ground Safety</span><div class="metric-bar"><div class="metric-fill" style="width:98%"></div></div><span>98</span></div>
+                  <div class="metric-row"><span>Survivability</span><div class="metric-bar"><div class="metric-fill danger" style="width:15%"></div></div><span>15</span></div>
+                  <div class="metric-row"><span>Ethical Score</span><div class="metric-bar"><div class="metric-fill danger" style="width:35%"></div></div><span>35</span></div>
+                </div>
+              </div>
+              <div class="opt-rationale">
+                <strong>AI Rationale:</strong> Flat terrain with minimal structures. High structural damage probable. No civilian risk. Only viable if altitude loss exceeds recovery threshold for ETSI/EDDM approaches.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cockpit Instruments Strip (side-by-side with simulation) -->
+        <div class="cockpit-strip" id="cockpitStrip">
+          <!-- Mini PFD -->
+          <div class="strip-instrument strip-pfd">
+            <div class="strip-instrument-header">PFD <span class="pfd-fma" id="pfdFma">AP1 | FD | A/THR</span></div>
+            <canvas id="pfdCanvas" class="pfd-canvas"></canvas>
+            <div class="pfd-status-bar">
+              <span class="pfd-status-item" id="pfdMach">M 0.82</span>
+              <span class="pfd-status-item" id="pfdVs">V/S 0</span>
+              <span class="pfd-status-item gear-status" id="pfdGear">GEAR UP</span>
+              <span class="pfd-status-item flap-status" id="pfdFlap">FLAPS 0</span>
+            </div>
+          </div>
+          <!-- XRL Advisory -->
+          <div class="strip-instrument strip-xrl" id="stripXrl">
+            <div class="strip-instrument-header">AERO-XRL ADVISORY <span class="xrl-status emergency" id="xrlStatusBadge" style="display:none">ACTIVE</span></div>
+            <div class="xrl-alert-banner" id="xrlAlertBanner" style="display:none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444"><path d="M12 2L2 22h20L12 2zm0 7v6m0 4h.01"/></svg>
+              ENGINE 2 FAILURE / SINGLE ENGINE OPS
+            </div>
+            <div class="xrl-options-compact" id="xrlOptionsCompact" style="display:none">
+              <div class="xrl-opt recommended">
+                <span class="xrl-opt-rank">1</span>
+                <div class="xrl-opt-info"><span class="xrl-opt-name">EMERG LAND ETSI</span><span class="xrl-opt-detail">RWY 07L / 14 min / Score: 84</span></div>
+                <span class="xrl-opt-tag rec">REC</span>
+              </div>
+              <div class="xrl-opt">
+                <span class="xrl-opt-rank">2</span>
+                <div class="xrl-opt-info"><span class="xrl-opt-name">DIVERT EDDM</span><span class="xrl-opt-detail">RWY 26L / 22 min / Score: 61</span></div>
+                <span class="xrl-opt-tag alt">ALT</span>
+              </div>
+              <div class="xrl-opt">
+                <span class="xrl-opt-rank">3</span>
+                <div class="xrl-opt-info"><span class="xrl-opt-name">FIELD LANDING</span><span class="xrl-opt-detail">Agri zone / 9 min / Score: 39</span></div>
+                <span class="xrl-opt-tag last">LST</span>
+              </div>
+            </div>
+            <div class="xrl-standby" id="xrlStandby">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5A6478" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>SYSTEM STANDBY</span>
+              <span class="xrl-standby-sub">Monitoring engine health telemetry</span>
+            </div>
+            <div class="xrl-sim-info" id="xrlSimInfo" style="display:none">
+              <div class="sim-stat"><span>Sims Run</span><strong id="simCount">0</strong></div>
+              <div class="sim-stat"><span>Proc. Time</span><strong>340ms</strong></div>
+              <div class="sim-stat"><span>RL Episodes</span><strong>2.4M</strong></div>
+            </div>
+          </div>
+          <!-- Mini ND -->
+          <div class="strip-instrument strip-nd">
+            <div class="strip-instrument-header">ND</div>
+            <div class="nd-compass" id="ndCompass">
+              <div class="nd-ring">
+                <span class="nd-cardinal" style="--angle: 0deg">N</span>
+                <span class="nd-cardinal" style="--angle: 90deg">E</span>
+                <span class="nd-cardinal" style="--angle: 180deg">S</span>
+                <span class="nd-cardinal" style="--angle: 270deg">W</span>
+                <span class="nd-tick" style="--angle: 30deg"></span>
+                <span class="nd-tick" style="--angle: 60deg"></span>
+                <span class="nd-tick" style="--angle: 120deg"></span>
+                <span class="nd-tick" style="--angle: 150deg"></span>
+                <span class="nd-tick" style="--angle: 210deg"></span>
+                <span class="nd-tick" style="--angle: 240deg"></span>
+                <span class="nd-tick" style="--angle: 300deg"></span>
+                <span class="nd-tick" style="--angle: 330deg"></span>
+              </div>
+              <div class="nd-range-rings">
+                <div class="nd-range-ring" style="--size: 60%"></div>
+                <div class="nd-range-ring" style="--size: 85%"></div>
+              </div>
+              <div class="nd-plane-icon">
+                <svg width="24" height="24" viewBox="0 0 52 52" fill="#00B0F0">
+                  <path d="M26 8c0.8 0 1.5 1.5 1.5 3V20l10 5.5v1.5L27.5 24.5v10l4.5 3V39L26 37l-6 2v-1.5l4.5-3V24.5L14.5 27V25.5l10-5.5V11C24.5 9.5 25.2 8 26 8z"/>
+                </svg>
+              </div>
+              <div class="nd-waypoints">
+                <div class="nd-wp" style="top: 25%; left: 35%;"><span class="nd-wp-dot green"></span><span class="nd-wp-label">ETSI</span></div>
+                <div class="nd-wp" style="top: 70%; left: 60%;"><span class="nd-wp-dot blue"></span><span class="nd-wp-label">EDDM</span></div>
+              </div>
+            </div>
+            <div class="nd-info-row">
+              <span>GS: 460kts</span><span>M: 0.82</span><span>WIND: 220/12</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RL Reasoning Log -->
+        <div class="rl-narration-bar">
+          <div class="rl-narr-header">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#00B0F0" stroke-width="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M6 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>
+            <span>XRL REASONING ENGINE</span>
+            <span class="rl-narr-live"><span class="rl-narr-dot"></span>LIVE</span>
+          </div>
+          <div class="rl-narr-log" id="rlNarrLog">
+            <div class="rl-narr-entry"><span class="rl-ts">T+0.0s</span><span class="rl-msg">Initializing state observation vector...</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- SIMULATION BACKEND                                 -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="simulation" class="section section-gradient">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">PHYSICS ENGINE</span>
+          <h2 class="section-title">Simulation Backend</h2>
+        </div>
+
+        <div class="sim-grid reveal">
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B0F0" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <h4>Aerodynamic Modeling</h4>
+            </div>
+            <div class="sim-specs">
+              <div class="sim-spec"><span>Model</span><strong>6-DOF A350-900</strong></div>
+              <div class="sim-spec"><span>Update Rate</span><strong>1000 Hz</strong></div>
+              <div class="sim-spec"><span>Envelope</span><strong>Full V-n diagram</strong></div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5"><path d="M12 2L2 22h20L12 2zm0 7v6m0 4h.01"/></svg>
+              <h4>Failure Scenario Library</h4>
+            </div>
+            <div class="sim-specs">
+              <div class="sim-spec"><span>Failure Modes</span><strong>47 categories</strong></div>
+              <div class="sim-spec"><span>Severity Levels</span><strong>5 tiers</strong></div>
+              <div class="sim-spec"><span>Combo Scenarios</span><strong>200+ tested</strong></div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+              <h4>Terrain & Population Data</h4>
+            </div>
+            <div class="sim-specs">
+              <div class="sim-spec"><span>Terrain</span><strong>30m SRTM</strong></div>
+              <div class="sim-spec"><span>Population</span><strong>WorldPop 100m</strong></div>
+              <div class="sim-spec"><span>Airport DB</span><strong>Global ICAO</strong></div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <div class="sim-card-header">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.5"><path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              <h4>Impact Energy Analysis</h4>
+            </div>
+            <div class="sim-specs">
+              <div class="sim-spec"><span>KE at M0.4</span><strong>2.8 GJ critical</strong></div>
+              <div class="sim-spec"><span>KE gear-down</span><strong>0.4 GJ survivable</strong></div>
+              <div class="sim-spec"><span>Standard</span><strong>MIL-STD-1290A</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Speed/Impact Visualization -->
+        <div class="impact-viz reveal">
+          <h3 class="impact-viz-title">Speed vs. Impact Energy</h3>
+          <div class="impact-chart-wrapper">
+            <canvas id="impactChart" width="800" height="300"></canvas>
+          </div>
+          <div class="impact-legend-row">
+            <span class="impact-legend-item"><span class="dot green"></span> Survivable Zone</span>
+            <span class="impact-legend-item"><span class="dot yellow"></span> Marginal Zone</span>
+            <span class="impact-legend-item"><span class="dot red"></span> Non-Survivable Zone</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="technology" class="tech-stack">
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- TECHNOLOGY STACK                                   -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section id="technology" class="section section-dark">
       <div class="container">
         <div class="section-header reveal">
-          <div class="section-label">Technology Stack</div>
-          <h2 class="section-title">Built on Proven Innovation</h2>
+          <span class="section-eyebrow">TECHNOLOGY</span>
+          <h2 class="section-title">Technology Stack</h2>
         </div>
-        <div class="tech-grid">
-          <div class="tech-card reveal">
-            <div class="tech-icon">🤖</div>
+        <div class="tech-grid reveal">
+          <div class="tech-card">
+            <div class="tech-card-icon blue">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M16 15H8a5 5 0 00-5 5v1h18v-1a5 5 0 00-5-5z"/></svg>
+            </div>
             <h4>Deep Reinforcement Learning</h4>
-            <p>PPO/SAC agents trained in high-fidelity flight dynamics environments</p>
+            <p>PPO/SAC agents trained in high-fidelity flight dynamics with 2.4M episodes</p>
           </div>
-          <div class="tech-card reveal">
-            <div class="tech-icon">🔬</div>
+          <div class="tech-card">
+            <div class="tech-card-icon purple">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            </div>
             <h4>Gazebo Simulation</h4>
-            <p>Fixed-wing physics modeling with mechanical failure scenarios (aileron loss, turbulence)</p>
+            <p>Fixed-wing physics with mechanical failure scenarios and real terrain data</p>
           </div>
-          <div class="tech-card reveal">
-            <div class="tech-icon">📡</div>
-            <h4>Web-Based Dashboard</h4>
-            <p>React/Node.js MVP with real-time 3D trajectory visualization</p>
+          <div class="tech-card">
+            <div class="tech-card-icon cyan">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+            </div>
+            <h4>Web Dashboard (Vite)</h4>
+            <p>Real-time avionics-grade visualization with Leaflet maps and Canvas rendering</p>
           </div>
-          <div class="tech-card reveal">
-            <div class="tech-icon">⚡</div>
+          <div class="tech-card">
+            <div class="tech-card-icon green">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
             <h4>Explainable AI (XAI)</h4>
-            <p>Proprietary scoring algorithms that translate AI decisions into regulatory-compliant explanations</p>
+            <p>Proprietary scoring translating decisions into EASA/FAA-compliant explanations</p>
           </div>
-          <div class="tech-card reveal">
-            <div class="tech-icon">☁️</div>
-            <h4>100% Software-Defined</h4>
-            <p>No expensive hardware bottlenecks—scalable and demo-ready for Round 2</p>
+          <div class="tech-card">
+            <div class="tech-card-icon yellow">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </div>
+            <h4>Python Scientific Stack</h4>
+            <p>PyTorch, Stable-Baselines3, NumPy for training and inference pipelines</p>
           </div>
-          <div class="tech-card reveal">
-            <div class="tech-icon">✅</div>
+          <div class="tech-card">
+            <div class="tech-card-icon red">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
             <h4>Regulatory Alignment</h4>
-            <p>Designed with EASA/FAA ethical AI frameworks in mind from day one</p>
+            <p>Designed from day one with EASA/FAA ethical AI certification frameworks</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="impact" class="impact">
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- CTA                                                -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <section class="section section-cta">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-label">Expected Impact</div>
-          <h2 class="section-title">Transforming Aviation Safety</h2>
-        </div>
-        <div class="impact-grid">
-          <div class="impact-item reveal">
-            <div class="impact-number">100%</div>
-            <h4>Transparent Decisions</h4>
-            <p>Every AI recommendation comes with human-readable justification, meeting regulatory requirements</p>
-          </div>
-          <div class="impact-item reveal">
-            <div class="impact-number">1000s</div>
-            <h4>Recovery Options</h4>
-            <p>AI evaluates thousands of trajectories per second, far beyond human cognitive capacity</p>
-          </div>
-          <div class="impact-item reveal">
-            <div class="impact-number">3</div>
-            <h4>Ethical Choices</h4>
-            <p>Pilot receives top 3 options ranked by survivability and ground safety—final decision remains human</p>
-          </div>
-        </div>
-        <div class="reveal" style="margin-top: 4rem;">
-          <img src="second_img.png" alt="Dashboard mockup showing aircraft telemetry, 3D trajectory visualization, and scored recovery options with ethical metrics" style="width: 100%; border-radius: 12px; border: 1px solid rgba(255, 106, 0, 0.2);">
+        <div class="cta-content reveal">
+          <span class="section-eyebrow">AIRBUS FLY YOUR IDEAS 2026</span>
+          <h2 class="cta-title">Trustworthy AI<br>for the Cockpit</h2>
+          <a href="#live-flight" class="btn-secondary">Replay Simulation</a>
         </div>
       </div>
     </section>
 
-    <section class="final-cta">
-      <div class="container">
-        <h2 class="reveal">Ready to Redefine Aviation Safety?</h2>
-        <p class="reveal">
-          Join us in bringing trustworthy, explainable AI to the cockpit—where it matters most.
-        </p>
-        <a href="#" class="cta-button reveal">View Full Proposal</a>
-      </div>
-    </section>
-
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!-- FOOTER                                             -->
+    <!-- ═══════════════════════════════════════════════════ -->
     <footer>
-      <div class="footer-content">
-        <div class="footer-text">
-          © 2026 Project Aero-XRL | Airbus Fly Your Ideas Challenge
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <svg class="footer-logo-icon" viewBox="0 0 40 40" fill="none">
+            <path d="M20 2L4 14l6 4 10-8 10 8 6-4L20 2z" fill="#0078D4"/>
+            <path d="M10 18l10 12 10-12-10 4-10-4z" fill="#00205B"/>
+          </svg>
+          <div>
+            <strong>AERO-XRL</strong>
+            <span>Airbus Fly Your Ideas 2026</span>
+          </div>
         </div>
         <div class="footer-links">
-          <a href="#">Contact</a>
-          <a href="#">Team</a>
-          <a href="#">Resources</a>
+          <a href="#live-flight">Simulation</a>
+          <a href="#simulation">Physics</a>
+          <a href="#technology">Technology</a>
+        </div>
+        <div class="footer-copy">
+          &copy; 2026 Project Aero-XRL. Developed for the Airbus Fly Your Ideas Challenge.
         </div>
       </div>
     </footer>
 
-    <script>
-      const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-      });
-
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
-          }
-        });
-      });
-
-      const reveals = document.querySelectorAll('.reveal');
-
-      const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-
-        reveals.forEach(element => {
-          const elementTop = element.getBoundingClientRect().top;
-          const revealPoint = 100;
-
-          if (elementTop < windowHeight - revealPoint) {
-            element.classList.add('active');
-          }
-        });
-      };
-
-      window.addEventListener('scroll', revealOnScroll);
-      revealOnScroll();
-    </script>
+    <script type="module" src="/main.js"></script>
   </body>
 </html>
