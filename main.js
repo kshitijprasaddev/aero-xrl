@@ -84,10 +84,10 @@ const RL_NARRATION = [
   { at: 3.8, msg: 'Physics model: validating aerodynamic feasibility of each trajectory.', cls: 'info' },
   { at: 4.2, msg: 'Reward: R = 0.4*pax_safety + 0.3*ground_risk + 0.2*survivability + 0.1*time', cls: '' },
   { at: 4.6, msg: 'ETSI approach: wind correction 220/12kts, single-engine glide feasible.', cls: 'info' },
-  { at: 5.0, msg: 'EDDM divert: marginal — 22min ETE, suburban overfly increases ground risk.', cls: 'warn' },
+  { at: 5.0, msg: 'EDDM divert: marginal - 22min ETE, suburban overfly increases ground risk.', cls: 'warn' },
   { at: 5.3, msg: 'Field landing: low ground risk but structural damage probability 94%.', cls: 'danger' },
   { at: 5.6, msg: 'Option 1 ETSI scored 84/100. Option 2 EDDM scored 61. Option 3 Field scored 39.', cls: '' },
-  { at: 6.0, msg: 'Pilot selects Option 1 — ETSI. Trajectory locked. Descent profile computed.', cls: 'info' },
+  { at: 6.0, msg: 'Pilot selects Option 1 - ETSI. Trajectory locked. Descent profile computed.', cls: 'info' },
   { at: 6.8, msg: 'Recovery manoeuvre: roll correction −3°, pitch adjustment +2.1°.', cls: '' },
   { at: 7.5, msg: 'Gear down command issued. Flaps 1. Approach checklist initiated.', cls: 'info' },
   { at: 8.5, msg: 'Intercepting localizer RWY 07L. Flaps 3. Speed: 185 kts.', cls: 'info' },
@@ -512,7 +512,7 @@ function initMap() {
 
   L.marker([48.7150, 11.5340], { icon: airportIcon })
     .addTo(map)
-    .bindPopup('<strong>Ingolstadt-Manching (ETSI)</strong><br>Military airfield — 2,400m runway<br><span style="color:#10B981">Option 1: Recommended</span>');
+    .bindPopup('<strong>Ingolstadt-Manching (ETSI)</strong><br>Military airfield - 2,400m runway<br><span style="color:#10B981">Option 1: Recommended</span>');
 
   const airportIcon2 = L.divIcon({
     html: `<div style="background:#0078D4;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px #0078D4"></div>`,
@@ -523,7 +523,7 @@ function initMap() {
 
   L.marker([48.3538, 11.7861], { icon: airportIcon2 })
     .addTo(map)
-    .bindPopup('<strong>Munich International (EDDM)</strong><br>4,000m runway — Full emergency services<br><span style="color:#F59E0B">Option 2: Alternate</span>');
+    .bindPopup('<strong>Munich International (EDDM)</strong><br>4,000m runway - Full emergency services<br><span style="color:#F59E0B">Option 2: Alternate</span>');
 
   // Flown path polyline (builds up as plane moves)
   flownPath = L.polyline([], {
