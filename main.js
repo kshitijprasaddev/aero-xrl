@@ -79,9 +79,9 @@ const RL_NARRATION = [
   { at: 0.8, msg: 'Anomaly detector triggered. Switching to heightened observation.', cls: 'warn' },
   { at: 1.2, msg: 'ENG2 OIL PRESS LOSS confirmed. N1 decaying. Failure imminent.', cls: 'danger' },
   { at: 2.0, msg: 'ENGINE 2 FAILURE. Asymmetric thrust +12% yaw moment.', cls: 'danger' },
-  { at: 2.8, msg: 'XRL agent activated. Loading PPO policy network (2.4M episodes).', cls: 'info' },
-  { at: 3.3, msg: 'Sampling action space: 1,240 candidate trajectories generated.', cls: 'info' },
-  { at: 3.8, msg: 'Gazebo physics sim: validating aerodynamic feasibility at 1000 Hz.', cls: 'info' },
+  { at: 2.8, msg: 'XRL agent activated. Loading PPO policy network...', cls: 'info' },
+  { at: 3.3, msg: 'Sampling action space: candidate recovery trajectories generated.', cls: 'info' },
+  { at: 3.8, msg: 'Physics model: validating aerodynamic feasibility of each trajectory.', cls: 'info' },
   { at: 4.2, msg: 'Reward: R = 0.4*pax_safety + 0.3*ground_risk + 0.2*survivability + 0.1*time', cls: '' },
   { at: 4.6, msg: 'ETSI approach: wind correction 220/12kts, single-engine glide feasible.', cls: 'info' },
   { at: 5.0, msg: 'EDDM divert: marginal — 22min ETE, suburban overfly increases ground risk.', cls: 'warn' },
@@ -696,7 +696,7 @@ function updateTelemetry(t, progress) {
 
   // Sim counter sync (only after XRL activates)
   const simCountEl = document.getElementById('simCount');
-  if (simCountEl && xrlActivated) simCountEl.textContent = (8420 + Math.floor(progress) * 1240).toLocaleString();
+  if (simCountEl && xrlActivated) simCountEl.textContent = (120 + Math.floor(progress) * 84).toLocaleString();
 
   // ND info row sync
   const ndInfoRow = document.querySelector('.nd-info-row');
