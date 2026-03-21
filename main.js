@@ -5,112 +5,105 @@
 
 import './style.css';
 
-// ─── SCENARIO: "Sully on the Danube" ───
-// Based on US Airways Flight 1549 (Jan 15, 2009, Capt. Sullenberger)
-// Transposed to Bavarian airspace: A350-900 departing ETSI Ingolstadt-Manching
-// Dual bird strike at 2,800 ft AGL loses both Trent XWB engines
-// XRL computes energy state → recommends field landing over airport return
-// Reference: Sullenberger correctly chose Hudson River over LaGuardia/Teterboro
-
-// A350-900 physical constants (used for real energy computation)
+// ─── A350-900 physical constants (energy computation) ───
 const A350_MASS = 220000; // kg (typical operating weight)
 const A350_LD   = 17;     // clean configuration lift-to-drag ratio
-const G_ACC     = 9.81;   // m/s²
+const G_ACC     = 9.81;   // m/s squared
 const FT_TO_M   = 0.3048;
 const KT_TO_MS  = 0.51444;
 const NM_TO_FT  = 6076.12;
 
-// ─── Flight Route (departure → bird strike → glide → field landing) ───
+// ─── Flight Route Data (starts at anomaly, ends at landing) ───
 const FLIGHT_PATH = [
-  [48.717, 11.52],  // Departed ETSI RWY 25L, climbing
-  [48.719, 11.49],  // Climbing through 2,500 ft
-  [48.721, 11.46],  // 2,800 ft - BIRD STRIKE - dual engine flameout
-  [48.723, 11.43],  // Engines winding down, aircraft decelerating
-  [48.725, 11.40],  // XRL agent activated, computing options
-  [48.728, 11.37],  // XRL recommends field landing (Danube flats)
-  [48.731, 11.34],  // Pilot confirms, configuring for emergency landing
-  [48.734, 11.31],  // Descending in best-glide, gear UP for ditching
-  [48.737, 11.28],  // Approaching Danube river flats
-  [48.740, 11.26],  // Short final, 350 ft AGL
-  [48.742, 11.245], // Touchdown - Danube agricultural flats
+  [48.62, 10.90],   // Cruising — ENG2 oil anomaly detected
+  [48.63, 11.02],   // Oil pressure loss confirmed
+  [48.64, 11.12],   // Engine 2 failure declared
+  [48.65, 11.22],   // Emergency — XRL activates
+  [48.67, 11.30],   // XRL computed, recovery options presented
+  [48.69, 11.38],   // Pilot selects Option 1, descending to ETSI
+  [48.70, 11.44],   // Following recommended trajectory
+  [48.705, 11.48],  // Approach phase — gear down
+  [48.71, 11.51],   // Intercepting localizer RWY 07L
+  [48.713, 11.525], // Short final
+  [48.715, 11.534], // Touchdown ETSI RWY 07L
 ];
 
-// Alternative paths evaluated by XRL
-const OPTION_1_PATH = [ // Return to ETSI (marginal, requires 180° turn)
-  [48.725, 11.40],
-  [48.723, 11.42],
-  [48.720, 11.45],
-  [48.717, 11.49],
-  [48.715, 11.52],
-  [48.715, 11.534],
+// Option paths from emergency point
+const OPTION_1_PATH = [ // Emergency landing ETSI
+  [48.67, 11.30],
+  [48.69, 11.38],
+  [48.70, 11.44],
+  [48.705, 11.48],
+  [48.71, 11.51],
+  [48.713, 11.525],
+  [48.715, 11.534],  // Ingolstadt-Manching touchdown
 ];
 
-const OPTION_2_PATH = [ // Divert to EDDM Munich (unreachable, 35nm)
-  [48.725, 11.40],
-  [48.70,  11.42],
-  [48.65,  11.50],
-  [48.55,  11.60],
-  [48.354, 11.786],
+const OPTION_2_PATH = [ // Divert to Munich
+  [48.67, 11.30],
+  [48.63, 11.45],
+  [48.56, 11.58],
+  [48.48, 11.68],
+  [48.3538, 11.7861],  // Munich EDDM
 ];
 
-const IMPACT_ZONE = [ // Predicted uncontrolled impact if no pilot action
-  [48.73, 11.35],
-  [48.74, 11.30],
-  [48.75, 11.33],
-  [48.74, 11.38],
+const IMPACT_ZONE = [ // Red danger zone
+  [48.62, 11.20],
+  [48.66, 11.15],
+  [48.68, 11.28],
+  [48.64, 11.32],
 ];
 
-// ─── Telemetry: modeled after US1549 CVR/FDR data ───
-// A350 at 2,800 ft, 215 kts, dual engine flameout, unpowered glide
+// ─── Telemetry simulation data (11 steps: anomaly → touchdown) ───
+// Realistic V/S for single-engine A350 emergency descent and landing
 const TELEM_STAGES = [
-  // Climbing normally before bird strike
-  { alt: 2500, spd: 215, hdg: 250, pitch: 8.0,  roll: 0.0, g: 1.00, vs: 1200,  mach: 0.33 },
-  // Reaching 2,800 ft
-  { alt: 2800, spd: 218, hdg: 250, pitch: 6.5,  roll: 0.5, g: 1.00, vs: 800,   mach: 0.33 },
-  // BIRD STRIKE - engines spooling down
-  { alt: 2750, spd: 210, hdg: 252, pitch: 2.0,  roll: 3.2, g: 0.98, vs: -200,  mach: 0.32 },
-  // Engines flamed out, nose dropping
-  { alt: 2550, spd: 200, hdg: 253, pitch:-1.5,  roll: 4.8, g: 1.02, vs: -600,  mach: 0.30 },
-  // XRL activating, pilot stabilizing for best glide
-  { alt: 2350, spd: 190, hdg: 255, pitch:-2.8,  roll: 2.5, g: 1.01, vs: -750,  mach: 0.29 },
-  // XRL recommends field, pilot adjusts heading
-  { alt: 2100, spd: 185, hdg: 258, pitch:-3.0,  roll: 1.2, g: 1.00, vs: -800,  mach: 0.28 },
-  // Configured for emergency, gear UP (ditching config)
-  { alt: 1700, spd: 178, hdg: 260, pitch:-3.2,  roll: 0.8, g: 1.00, vs: -850,  mach: 0.27 },
-  // Approaching Danube flats, stable glide
-  { alt: 1200, spd: 170, hdg: 262, pitch:-3.5,  roll: 0.5, g: 1.00, vs: -900,  mach: 0.26 },
-  // Flaps 1 for slower approach speed
-  { alt: 700,  spd: 160, hdg: 263, pitch:-3.8,  roll: 0.3, g: 1.00, vs: -800,  mach: 0.24 },
-  // Short final, BRACE called
-  { alt: 350,  spd: 150, hdg: 264, pitch:-4.0,  roll: 0.2, g: 1.00, vs: -700,  mach: 0.23 },
-  // Touchdown on river flats
-  { alt: 20,   spd: 140, hdg: 264, pitch: 2.0,  roll: 0.0, g: 1.15, vs: -300,  mach: 0.21 },
+  { alt: 34200, spd: 449, hdg: 82,  pitch:-0.8, roll:  1.5, g: 1.01, vs: -680,  mach: 0.80 },
+  // Engine 2 oil pressure loss — asymmetric thrust
+  { alt: 31200, spd: 418, hdg: 84,  pitch:-3.2, roll:  5.8, g: 1.05, vs:-1800, mach: 0.74 },
+  // Engine failure confirmed — steep initial descent
+  { alt: 28500, spd: 392, hdg: 87,  pitch:-4.5, roll:  7.2, g: 1.08, vs:-2700, mach: 0.70 },
+  // Emergency declared — XRL activating
+  { alt: 25000, spd: 364, hdg: 86,  pitch:-5.1, roll:  5.5, g: 1.10, vs:-3500, mach: 0.65 },
+  // XRL computed — presenting recovery options
+  { alt: 21500, spd: 338, hdg: 83,  pitch:-4.2, roll:  3.8, g: 1.06, vs:-2800, mach: 0.60 },
+  // Pilot selects Option 1 — controlled descent to ETSI
+  { alt: 16500, spd: 298, hdg: 80,  pitch:-3.0, roll:  2.2, g: 1.03, vs:-1800, mach: 0.52 },
+  // Following recommended trajectory
+  { alt: 11000, spd: 262, hdg: 79,  pitch:-2.5, roll:  1.5, g: 1.01, vs:-1400, mach: 0.44 },
+  // Approach phase — gear down, flaps extending
+  { alt:  6000, spd: 220, hdg: 78,  pitch:-2.2, roll:  0.8, g: 1.00, vs:-1000, mach: 0.36 },
+  // Intercepting localizer RWY 07L
+  { alt:  3000, spd: 185, hdg: 77,  pitch:-2.8, roll:  0.5, g: 1.00, vs: -800, mach: 0.29 },
+  // Short final
+  { alt:  1200, spd: 155, hdg: 77,  pitch:-3.0, roll:  0.3, g: 1.00, vs: -600, mach: 0.24 },
+  // Touchdown
+  { alt:    50, spd: 140, hdg: 77,  pitch:  0.5, roll:  0.0, g: 1.02, vs: -200, mach: 0.22 },
 ];
 
-// ─── RL Narration: real physics computations + US1549 reference ───
+// ─── RL Narration events (tighter timing, starts at anomaly) ───
 const RL_NARRATION = [
-  { at: 0.0, msg: 'Normal departure ETSI RWY 25L. Climbing through 2,500 ft. All green.', cls: '' },
-  { at: 0.5, msg: 'BIRD STRIKE. Multiple impacts. ENG1 N1: 94% -> 22%. ENG2 N1: 96% -> 18%.', cls: 'danger' },
-  { at: 1.0, msg: 'DUAL ENGINE FAILURE CONFIRMED. Total thrust loss. Windmilling only.', cls: 'danger' },
-  { at: 1.5, msg: 'XRL activated. State vector: [h=2800ft, v=210kts, hdg=252, eng=0/0]', cls: 'info' },
-  { at: 2.0, msg: 'Energy: E = mgh + 0.5mv^2 = PE(1.84GJ) + KE(0.95GJ) = 2.79 GJ total.', cls: 'info' },
-  { at: 2.5, msg: 'Glide envelope: L/D 17:1 at best-glide 180kts. Max range = 7.8 nm.', cls: 'info' },
-  { at: 3.0, msg: 'Option A: Return ETSI. Distance 4.2nm but 180 deg turn costs ~800ft altitude.', cls: 'warn' },
-  { at: 3.5, msg: 'ETSI post-turn energy: 2,000ft / 4.2nm = effective L/D 2.8. INSUFFICIENT.', cls: 'danger' },
-  { at: 4.0, msg: 'ETSI approach crosses Ingolstadt city center (pop. 137,000). Ground risk: HIGH.', cls: 'warn' },
-  { at: 4.5, msg: 'Option B: Danube flats. 1.8nm ahead. No turn. Margin +1,200ft. Ground risk: ZERO.', cls: 'info' },
-  { at: 5.0, msg: 'Option C: EDDM Munich. 35nm. Max glide 7.8nm. Energy deficit 27nm. UNREACHABLE.', cls: 'danger' },
-  { at: 5.5, msg: 'R_field = 0.4*safety(89) + 0.3*ground(100) + 0.2*surv(85) + 0.1*time(95) = 91.1', cls: '' },
-  { at: 6.0, msg: 'RECOMMENDATION: Danube river flats. Score 87/100. Ref: US1549 paradigm.', cls: 'info' },
-  { at: 6.5, msg: 'US1549: Sullenberger chose river over airports at similar energy state. Correct.', cls: '' },
-  { at: 7.0, msg: 'Pilot confirms field landing. Hdg 260. Best glide 180kts. Gear UP (ditching).', cls: 'info' },
-  { at: 7.5, msg: 'Energy update: E = 1.2 GJ. Alt 1,200ft. Danube flats visual.', cls: 'info' },
-  { at: 8.0, msg: 'Ground proximity 500ft. Speed 155kts. Cabin BRACE commanded.', cls: 'warn' },
-  { at: 8.5, msg: 'TOUCHDOWN. Controlled emergency landing. Structure intact.', cls: 'info' },
-  { at: 9.0, msg: 'All passengers and crew safe. Emergency services via B16 highway. Elapsed: 208s.', cls: 'info' },
+  { at: 0.0, msg: 'Observing state vector: alt, IAS, HDG, engine parameters...', cls: '' },
+  { at: 0.3, msg: 'ENG2 oil pressure dropping: 42 psi (normal > 55 psi).', cls: 'warn' },
+  { at: 0.8, msg: 'Anomaly detector triggered. Switching to heightened observation.', cls: 'warn' },
+  { at: 1.2, msg: 'ENG2 OIL PRESS LOSS confirmed. N1 decaying. Failure imminent.', cls: 'danger' },
+  { at: 2.0, msg: 'ENGINE 2 FAILURE. Asymmetric thrust +12% yaw moment.', cls: 'danger' },
+  { at: 2.8, msg: 'XRL agent activated. Loading PPO policy network...', cls: 'info' },
+  { at: 3.3, msg: 'Energy state: E = mgh + 0.5mv^2 = PE(22.9GJ) + KE(5.0GJ) = 27.9 GJ total.', cls: 'info' },
+  { at: 3.8, msg: 'Glide envelope: L/D 17:1, single-engine. Max range from FL340: 96.3 nm.', cls: 'info' },
+  { at: 4.2, msg: 'Reward: R = 0.4*pax_safety + 0.3*ground_risk + 0.2*survivability + 0.1*time', cls: '' },
+  { at: 4.6, msg: 'ETSI: distance 18nm, within glide range. Wind 220/12kts. Single-engine approach feasible.', cls: 'info' },
+  { at: 5.0, msg: 'EDDM: 45nm south. Reachable but 22min ETE. Suburban overfly increases ground risk.', cls: 'warn' },
+  { at: 5.3, msg: 'Field landing: structural damage probability 94%. Low ground risk but high airframe loss.', cls: 'danger' },
+  { at: 5.6, msg: 'R_ETSI = 0.4(92) + 0.3(100) + 0.2(89) + 0.1(88) = 93.4. Score: 84/100.', cls: '' },
+  { at: 6.0, msg: 'Pilot selects Option 1 - ETSI. Trajectory locked. Descent profile computed.', cls: 'info' },
+  { at: 6.8, msg: 'Recovery: roll correction -3deg, pitch +2.1deg. Energy: 18.2 GJ at FL250.', cls: '' },
+  { at: 7.5, msg: 'Gear down command. Flaps 1. Approach checklist. E = 6.8 GJ at 6,000 ft.', cls: 'info' },
+  { at: 8.5, msg: 'Intercepting localizer RWY 07L. Flaps 3. Speed: 185 kts. E = 2.1 GJ.', cls: 'info' },
+  { at: 9.5, msg: 'Short final. V/S -600 fpm. Gear confirmed. Speed: 155 kts. Glide range: 3.4 nm.', cls: 'info' },
+  { at: 10.0, msg: 'TOUCHDOWN ETSI RWY 07L. Emergency services responding. All pax safe.', cls: 'info' },
 ];
 
-// ─── Real-Time Energy State Computer ───
+// --- Real-Time Energy State Computer ---
 function computeEnergy(alt, spd) {
   const h = alt * FT_TO_M;
   const v = spd * KT_TO_MS;
@@ -139,14 +132,13 @@ let planeMarker = null;
 let isPlaying = true;
 let flownPath = null;
 let altHistory = [];
-let glideCircle = null;
 
 // Continuous animation state
-let animProgress = 0;
+let animProgress = 0;          // 0..totalSegments (float)
 let animRAF = null;
 let lastFrameTime = 0;
-const FLIGHT_SPEED = 0.22;
-const TELEM_INTERP_RATE = 0.12;
+const FLIGHT_SPEED = 0.25;     // segments per second (faster — starts at emergency)
+const TELEM_INTERP_RATE = 0.12; // how fast interpolated telemetry transitions
 
 // Dynamic reveal state
 let optionsRevealed = false;
@@ -415,12 +407,13 @@ function showDecision() {
   if (decisionMade) return;
   decisionMade = true;
 
-  // Dim both alternative paths (recommended = main flight path = field landing)
+  // Highlight Option 1 path on map (solid, brighter)
   if (option1Polyline) {
-    option1Polyline.setStyle({ opacity: 0.2 });
+    option1Polyline.setStyle({ weight: 5, opacity: 1, dashArray: null, color: '#10B981' });
   }
+  // Dim Option 2
   if (option2Polyline) {
-    option2Polyline.setStyle({ opacity: 0.1 });
+    option2Polyline.setStyle({ opacity: 0.25 });
   }
 
   // Show decision badge on map
@@ -431,7 +424,7 @@ function showDecision() {
     setTimeout(() => { if (badge) badge.style.display = 'none'; }, 5000);
   }
 
-  // Mark Option 1 (field landing) as selected in the options panel
+  // Mark Option 1 as selected in the options panel
   const opt1 = document.querySelector('.recovery-option.opt-recommended');
   if (opt1) {
     const selectedTag = opt1.querySelector('.opt-selected-tag');
@@ -479,18 +472,18 @@ function initInteractiveOptions() {
 }
 
 function highlightOptionPath(opt) {
-  // Reset both alternative paths
+  // Reset both paths
   if (option1Polyline && !decisionMade) {
-    option1Polyline.setStyle({ weight: 3, opacity: 0.7, dashArray: '8,6' });
+    option1Polyline.setStyle({ weight: 3, opacity: 0.8, dashArray: '8,6' });
   }
   if (option2Polyline && !decisionMade) {
-    option2Polyline.setStyle({ weight: 2, opacity: 0.3, dashArray: '12,8' });
+    option2Polyline.setStyle({ weight: 3, opacity: 0.7, dashArray: '8,6' });
   }
-  // Highlight the clicked alternative
-  if (opt.classList.contains('opt-alternate') && option1Polyline && !decisionMade) {
+  // Highlight selected
+  if (opt.classList.contains('opt-recommended') && option1Polyline && !decisionMade) {
     option1Polyline.setStyle({ weight: 5, opacity: 1, dashArray: null });
-  } else if (opt.classList.contains('opt-lastresort') && option2Polyline && !decisionMade) {
-    option2Polyline.setStyle({ weight: 4, opacity: 0.6, dashArray: null });
+  } else if (opt.classList.contains('opt-alternate') && option2Polyline && !decisionMade) {
+    option2Polyline.setStyle({ weight: 5, opacity: 1, dashArray: null });
   }
 }
 
@@ -502,14 +495,15 @@ function initMap() {
   if (!mapEl) return;
 
   map = L.map('flightMap', {
-    center: [48.73, 11.40],
-    zoom: 12,
+    center: [48.66, 11.20],
+    zoom: 10,
     zoomControl: false,
     attributionControl: false,
     scrollWheelZoom: false,
     dragging: true,
   });
 
+  // Dark satellite-style tile layer
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
     maxZoom: 19,
   }).addTo(map);
@@ -521,39 +515,27 @@ function initMap() {
     fillOpacity: 0.15,
     weight: 2,
     dashArray: '6,4',
-  }).addTo(map).bindPopup('<strong style="color:#EF4444">Predicted Impact Zone</strong><br>Uncontrolled descent if no corrective action');
+  }).addTo(map).bindPopup('<strong style="color:#EF4444">Predicted Impact Zone</strong><br>If no corrective action taken');
 
-  // Option 1 path (ETSI return - marginal, yellow)
+  // Option 1 path (green)
   option1Polyline = L.polyline(OPTION_1_PATH, {
+    color: '#10B981',
+    weight: 3,
+    dashArray: '8,6',
+    opacity: 0.8,
+  }).addTo(map);
+
+  // Option 2 path (yellow)
+  option2Polyline = L.polyline(OPTION_2_PATH, {
     color: '#F59E0B',
     weight: 3,
     dashArray: '8,6',
     opacity: 0.7,
   }).addTo(map);
 
-  // Option 2 path (EDDM - unreachable, red/dim)
-  option2Polyline = L.polyline(OPTION_2_PATH, {
-    color: '#EF4444',
-    weight: 2,
-    dashArray: '12,8',
-    opacity: 0.3,
-  }).addTo(map);
-
-  // Field landing site marker (recommended)
-  const fieldIcon = L.divIcon({
-    html: `<div style="background:#10B981;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 12px #10B981"></div>`,
-    className: 'field-marker',
-    iconSize: [16, 16],
-    iconAnchor: [8, 8],
-  });
-
-  L.marker([48.742, 11.245], { icon: fieldIcon })
-    .addTo(map)
-    .bindPopup('<strong style="color:#10B981">Danube River Flats</strong><br>Flat agricultural terrain, soft ground<br><span style="color:#10B981">XRL Recommended: Score 87/100</span><br><span style="color:#aaa;font-size:11px">Ref: US1549 Hudson River paradigm</span>');
-
-  // ETSI marker (marginal - yellow)
+  // Airport markers
   const airportIcon = L.divIcon({
-    html: `<div style="background:#F59E0B;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px #F59E0B"></div>`,
+    html: `<div style="background:#10B981;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px #10B981"></div>`,
     className: 'airport-marker',
     iconSize: [14, 14],
     iconAnchor: [7, 7],
@@ -561,31 +543,18 @@ function initMap() {
 
   L.marker([48.7150, 11.5340], { icon: airportIcon })
     .addTo(map)
-    .bindPopup('<strong>Ingolstadt-Manching (ETSI)</strong><br>Military airfield - 2,400m runway<br><span style="color:#F59E0B">Option A: Marginal (Score 52)</span><br><span style="color:#aaa;font-size:11px">180 deg turn costs ~800ft. Approach over city center.</span>');
+    .bindPopup('<strong>Ingolstadt-Manching (ETSI)</strong><br>Military airfield - 2,400m runway<br><span style="color:#10B981">Option 1: Recommended</span>');
 
-  // EDDM marker (unreachable - red/dim)
   const airportIcon2 = L.divIcon({
-    html: `<div style="background:#EF4444;width:8px;height:8px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 6px rgba(239,68,68,0.5);opacity:0.5"></div>`,
+    html: `<div style="background:#0078D4;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 8px #0078D4"></div>`,
     className: 'airport-marker',
-    iconSize: [12, 12],
-    iconAnchor: [6, 6],
+    iconSize: [14, 14],
+    iconAnchor: [7, 7],
   });
 
   L.marker([48.3538, 11.7861], { icon: airportIcon2 })
     .addTo(map)
-    .bindPopup('<strong>Munich International (EDDM)</strong><br>35nm south<br><span style="color:#EF4444">Option C: UNREACHABLE (Score 11)</span><br><span style="color:#aaa;font-size:11px">Energy deficit: 27nm beyond glide range.</span>');
-
-  // Glide range circle (real physics - shrinks as altitude decreases)
-  const initEnergy = computeEnergy(2800, 215);
-  glideCircle = L.circle([48.721, 11.46], {
-    radius: initEnergy.glideRangeKm * 1000,
-    color: '#00B0F0',
-    weight: 1.5,
-    dashArray: '6,4',
-    fillColor: '#00B0F0',
-    fillOpacity: 0.04,
-    opacity: 0.4,
-  }).addTo(map);
+    .bindPopup('<strong>Munich International (EDDM)</strong><br>4,000m runway - Full emergency services<br><span style="color:#F59E0B">Option 2: Alternate</span>');
 
   // Flown path polyline (builds up as plane moves)
   flownPath = L.polyline([], {
@@ -632,7 +601,7 @@ function lerpTelem(a, b, t) {
 function startAnimation() {
   lastFrameTime = performance.now();
   animProgress = 0;
-  altHistory = [2500];
+  altHistory = [34200];
   animationTick(lastFrameTime);
 }
 
@@ -697,19 +666,10 @@ function animationTick(now) {
   pathPoints.push(pos);
   if (flownPath) flownPath.setLatLngs(pathPoints);
 
-// Pan map smoothly (higher zoom for low-altitude scenario)
-    if (map) {
-      const zoom = animProgress > 7 ? 14 : animProgress > 4 ? 13 : 12;
-      map.setView(pos, zoom, { animate: true, duration: 0.3 });
-    }
-
-    // Update glide range circle (real physics)
-    if (glideCircle && t.alt > 50) {
-      const e = computeEnergy(t.alt, t.spd);
-      glideCircle.setLatLng(pos);
-      glideCircle.setRadius(e.glideRangeKm * 1000);
-    } else if (glideCircle && t.alt <= 50) {
-      glideCircle.setRadius(0);
+  // Pan map smoothly
+  if (map) {
+    const zoom = animProgress > 7 ? 12 : animProgress > 4 ? 11 : 10;
+    map.setView(pos, zoom, { animate: true, duration: 0.3 });
   }
 
   // Update telemetry display
@@ -778,24 +738,25 @@ function updateTelemetry(t, progress) {
   // PFD bottom status bar (canvas handles tapes/horizon, these are DOM text)
   setVal('pfdMach', 'M ' + t.mach);
   setVal('pfdVs', 'V/S ' + (t.vs === 0 ? '0' : t.vs.toLocaleString()));
-  // Gear stays UP for field landing (ditching config)
+  // Gear and flap triggers (adjusted for landing path)
   const gearEl = document.getElementById('pfdGear');
   if (gearEl) {
-    gearEl.textContent = 'GEAR UP';
-    gearEl.classList.remove('active');
+    const gearDown = step >= 7;
+    gearEl.textContent = gearDown ? 'GEAR DN' : 'GEAR UP';
+    gearEl.classList.toggle('active', gearDown);
   }
   const flapEl = document.getElementById('pfdFlap');
   if (flapEl) {
-    const flap = step >= 8 ? 'FLAPS 1' : 'FLAPS 0';
+    const flap = step >= 8 ? 'FLAPS 3' : step >= 7 ? 'FLAPS 1' : 'FLAPS 0';
     flapEl.textContent = flap;
-    flapEl.classList.toggle('active', step >= 8);
+    flapEl.classList.toggle('active', step >= 7);
   }
 
   // FMA update
   const fmaEl = document.getElementById('pfdFma');
   if (fmaEl) {
-    if (step >= 6) fmaEl.textContent = 'MAN | FD2 | NO ENG';
-    else if (step >= 2) fmaEl.textContent = 'AP OFF | FD | DUAL FAIL';
+    if (step >= 5) fmaEl.textContent = 'MAN | FD2 | A/THR OFF';
+    else if (step >= 2) fmaEl.textContent = 'AP OFF | FD | A/THR';
   }
 
   // Energy state display (real physics)
@@ -805,19 +766,16 @@ function updateTelemetry(t, progress) {
   if (etEl) etEl.textContent = (energy.total / 1e9).toFixed(2) + ' GJ';
   if (grEl) grEl.textContent = energy.glideRangeNm.toFixed(1) + ' nm';
 
-  // Reachability check
-  const distETSI = 4.2; // nm (with turn penalty)
-  const distField = 1.8; // nm (straight ahead)
-  const distEDDM = 35;  // nm
-  const etsiOk = energy.glideRangeNm > distETSI + 2; // need margin for turn
-  const fieldOk = energy.glideRangeNm > distField;
+  // Reachability check (ETSI is 18nm, EDDM is 45nm from emergency point)
+  const distETSI = 18;
+  const distEDDM = 45;
+  const etsiOk = energy.glideRangeNm > distETSI;
   const eddmOk = energy.glideRangeNm > distEDDM;
   const reachEl = document.getElementById('reachStatus');
   if (reachEl) {
     reachEl.innerHTML =
-      `<div class="reach-item"><span class="reach-dot ${etsiOk ? 'yellow' : 'red'}"></span><span>ETSI: ${etsiOk ? 'MARGINAL (turn loss)' : 'OUT OF RANGE'}</span></div>` +
-      `<div class="reach-item"><span class="reach-dot ${fieldOk ? 'green' : 'red'}"></span><span>Field: ${fieldOk ? 'IN RANGE (+' + (energy.glideRangeNm - distField).toFixed(1) + 'nm)' : 'CRITICAL'}</span></div>` +
-      `<div class="reach-item"><span class="reach-dot red"></span><span>EDDM: UNREACHABLE (-${(distEDDM - energy.glideRangeNm).toFixed(0)}nm)</span></div>`;
+      `<div class="reach-item"><span class="reach-dot ${etsiOk ? 'green' : 'red'}"></span><span>ETSI: ${etsiOk ? 'IN RANGE (+' + (energy.glideRangeNm - distETSI).toFixed(0) + 'nm)' : 'OUT OF RANGE'}</span></div>` +
+      `<div class="reach-item"><span class="reach-dot ${eddmOk ? 'yellow' : 'red'}"></span><span>EDDM: ${eddmOk ? 'MARGINAL (' + (energy.glideRangeNm - distEDDM).toFixed(0) + 'nm margin)' : 'UNREACHABLE (-' + (distEDDM - energy.glideRangeNm).toFixed(0) + 'nm)'}</span></div>`;
   }
 
   // ─── Dynamic reveals (emergency pop-ups) ───
@@ -874,7 +832,7 @@ function initAltChart() {
   const canvas = document.getElementById('altChart');
   if (!canvas) return;
   altCtx = canvas.getContext('2d');
-  altHistory = [2500];
+  altHistory = [35000];
   drawAltChart();
 }
 
@@ -887,7 +845,7 @@ function drawAltChart() {
 
   if (altHistory.length < 2) return;
 
-  const maxAlt = 3500;
+  const maxAlt = 38000;
   const minAlt = 0;
   const range = maxAlt - minAlt;
 
@@ -902,8 +860,8 @@ function drawAltChart() {
     altCtx.stroke();
   }
 
-  // Danger zone fill (below 500)
-  const dangerY = h - ((500 - minAlt) / range) * h;
+  // Danger zone fill (below 15000)
+  const dangerY = h - ((15000 - minAlt) / range) * h;
   altCtx.fillStyle = 'rgba(239, 68, 68, 0.08)';
   altCtx.fillRect(0, dangerY, w, h - dangerY);
 
@@ -920,9 +878,9 @@ function drawAltChart() {
   altCtx.lineWidth = 2;
   altCtx.stroke();
 
-  // Emergency portion (red after step 3)
+  // Emergency portion (red after step 11)
   const emergIdx = Math.max(0, altHistory.length - 5);
-  if (altHistory.length > 3) {
+  if (altHistory.length > 11) {
     altCtx.beginPath();
     for (let i = emergIdx; i < altHistory.length; i++) {
       const x = i * stepX;
@@ -940,7 +898,7 @@ function drawAltChart() {
   const lastY = h - ((altHistory[altHistory.length - 1] - minAlt) / range) * h;
   altCtx.beginPath();
   altCtx.arc(lastX, lastY, 3, 0, Math.PI * 2);
-  altCtx.fillStyle = altHistory[altHistory.length - 1] < 800 ? '#EF4444' : '#00B0F0';
+  altCtx.fillStyle = altHistory[altHistory.length - 1] < 20000 ? '#EF4444' : '#00B0F0';
   altCtx.fill();
 }
 
@@ -1498,7 +1456,7 @@ function resetFlight() {
   animProgress = 0;
   lastAltPush = -1;
   lastNarrIdx = -1;
-  altHistory = [2500];
+  altHistory = [34200];
   optionsRevealed = false;
   alertsRevealed = false;
   xrlActivated = false;
@@ -1510,19 +1468,12 @@ function resetFlight() {
     flownPath.setLatLngs([]);
     flownPath.setStyle({ color: '#0078D4' });
   }
-  if (map) map.setView([48.73, 11.45], 12, { animate: true });
+  if (map) map.setView([48.63, 11.10], 10, { animate: true });
   drawAltChart();
 
-  // Reset glide circle
-  if (glideCircle) {
-    const e = computeEnergy(2800, 215);
-    glideCircle.setLatLng([48.721, 11.46]);
-    glideCircle.setRadius(e.glideRangeKm * 1000);
-  }
-
   // Reset option polyline styles
-  if (option1Polyline) option1Polyline.setStyle({ weight: 3, opacity: 0.7, dashArray: '8,6', color: '#F59E0B' });
-  if (option2Polyline) option2Polyline.setStyle({ weight: 2, opacity: 0.3, dashArray: '12,8', color: '#EF4444' });
+  if (option1Polyline) option1Polyline.setStyle({ weight: 3, opacity: 0.8, dashArray: '8,6', color: '#10B981' });
+  if (option2Polyline) option2Polyline.setStyle({ weight: 3, opacity: 0.7, dashArray: '8,6', color: '#F59E0B' });
 
   // Reset narration log
   const log = document.getElementById('rlNarrLog');

@@ -1169,9 +1169,7 @@ nav.scrolled {
 .legend-line.blue { background: var(--airbus-blue); }
 .legend-line.green { background: var(--accent-green); }
 .legend-line.yellow { background: var(--accent-yellow); }
-.legend-line.orange { background: #F97316; }
 .legend-line.red { background: var(--accent-red); }
-.legend-line.cyan { background: #00B0F0; }
 
 .plane-div-icon {
   background: none !important;
