@@ -48,10 +48,10 @@
       <div class="hero-content">
         <span class="hero-eyebrow">AIRBUS FLY YOUR IDEAS 2026</span>
         <h1 class="hero-title">
-          <span class="hero-title-accent">Explainable RL for<br>Aviation Emergency Triage</span>
+          <span class="hero-title-accent">When every second counts,<br>AI must explain itself.</span>
         </h1>
         <p class="hero-desc">
-          When an engine fails at 35,000 ft, our RL-based co-pilot generates candidate recovery trajectories, scores each on safety, ethics, and survivability, then presents the pilot with a ranked, fully explainable decision. Not a black box. Every recommendation comes with a reason.
+          Aero-XRL brings explainable reinforcement learning to the Airbus A350 cockpit. Inspired by US Airways 1549, our system computes the physics of every recovery option and tells the pilot exactly why.
         </p>
         <div class="hero-features">
           <div class="hero-feature">
@@ -59,8 +59,8 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <div>
-              <strong>Real-Time Triage</strong>
-              <span>Multi-trajectory scoring under time pressure</span>
+              <strong>L/D 17:1</strong>
+              <span>A350 clean glide ratio</span>
             </div>
           </div>
           <div class="hero-feature">
@@ -68,8 +68,8 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
             <div>
-              <strong>Explainable AI</strong>
-              <span>Transparent reasoning aligned with EASA AI guidelines</span>
+              <strong>208 seconds</strong>
+              <span>US1549 decision window</span>
             </div>
           </div>
           <div class="hero-feature">
@@ -77,8 +77,8 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4v2a4 4 0 01-8 0V6a4 4 0 014-4z"/><path d="M16 15H8a5 5 0 00-5 5v1h18v-1a5 5 0 00-5-5z"/></svg>
             </div>
             <div>
-              <strong>Ethical Framework</strong>
-              <span>Population density, survivability &amp; environment weighted</span>
+              <strong>87/100</strong>
+              <span>XRL safety score</span>
             </div>
           </div>
         </div>
@@ -110,14 +110,15 @@
         <div class="situation-intro" id="situationIntro" style="display:none">
           <div class="intro-content">
             <div class="intro-flight-label">SCENARIO BRIEFING</div>
-            <h3 class="intro-title">Flight XRL-01: Engine Emergency</h3>
+            <h3 class="intro-title">Flight XRL-01: Dual Engine Failure (Bird Strike)</h3>
             <div class="intro-details">
-              <div class="intro-detail"><span class="intro-detail-label">Aircraft</span><span class="intro-detail-value">Airbus A350-900</span></div>
-              <div class="intro-detail"><span class="intro-detail-label">Route</span><span class="intro-detail-value">Frankfurt → Istanbul, cruising at FL340</span></div>
-              <div class="intro-detail"><span class="intro-detail-label">Situation</span><span class="intro-detail-value intro-danger">Engine 2 oil pressure anomaly detected</span></div>
-              <div class="intro-detail"><span class="intro-detail-label">Location</span><span class="intro-detail-value">Bavarian airspace, near Ingolstadt</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Aircraft</span><span class="intro-detail-value">Airbus A350-900 (Trent XWB)</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Route</span><span class="intro-detail-value">Departed ETSI RWY 25L, climbing through 2,800 ft</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Situation</span><span class="intro-detail-value intro-danger">Dual bird strike, both engines flamed out</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Location</span><span class="intro-detail-value">Danube wetlands, west of Ingolstadt</span></div>
+              <div class="intro-detail"><span class="intro-detail-label">Reference</span><span class="intro-detail-value">US Airways 1549 scenario archetype</span></div>
             </div>
-            <p class="intro-watch">Watch the XRL AI co-pilot evaluate emergency recovery options in real-time</p>
+            <p class="intro-watch">Watch XRL compute energy state, evaluate glide range, and recommend the safest landing option</p>
             <button class="btn-intro-begin" id="introBeginBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               Begin Simulation
@@ -165,15 +166,15 @@
             <div class="telem-primary">
               <div class="telem-item">
                 <span class="telem-label">ALTITUDE</span>
-                <span class="telem-value" id="telAlt">28,400</span>
+                <span class="telem-value" id="telAlt">2,500</span>
                 <span class="telem-unit">ft MSL</span>
-                <span class="telem-trend danger" id="telAltTrend">↓ 2,100 fpm</span>
+                <span class="telem-trend danger" id="telAltTrend">↑ 1,200 fpm</span>
               </div>
               <div class="telem-item">
                 <span class="telem-label">AIRSPEED</span>
-                <span class="telem-value" id="telSpd">310</span>
+                <span class="telem-value" id="telSpd">215</span>
                 <span class="telem-unit">kts IAS</span>
-                <span class="telem-trend warning" id="telSpdTrend">↓ decreasing</span>
+                <span class="telem-trend warning" id="telSpdTrend">climbing</span>
               </div>
             </div>
 
@@ -205,14 +206,14 @@
             <!-- Engines -->
             <div class="engine-panel">
               <div class="engine-row">
-                <div class="engine-indicator ok">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#10B981"><circle cx="12" cy="12" r="10"/></svg>
+                <div class="engine-indicator fail">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444"><path d="M12 2L2 22h20L12 2z"/></svg>
                 </div>
                 <div class="engine-info">
                   <span class="engine-name">ENGINE 1 (TRENT XWB)</span>
-                  <span class="engine-status ok">RUNNING / N1: 94%</span>
+                  <span class="engine-status fail">FAILURE / BIRD STRIKE</span>
                 </div>
-                <span class="engine-egt">EGT 890°C</span>
+                <span class="engine-egt fail">N1: 22%</span>
               </div>
               <div class="engine-row">
                 <div class="engine-indicator fail">
@@ -220,18 +221,37 @@
                 </div>
                 <div class="engine-info">
                   <span class="engine-name">ENGINE 2 (TRENT XWB)</span>
-                  <span class="engine-status fail">FAILURE / OIL PRESSURE LOSS</span>
+                  <span class="engine-status fail">FAILURE / BIRD STRIKE</span>
                 </div>
-                <span class="engine-egt fail">N1: 0%</span>
+                <span class="engine-egt fail">N1: 18%</span>
               </div>
             </div>
 
             <div class="telem-fuel">
               <span class="telem-label">FUEL REMAINING</span>
               <div class="fuel-bar-wrapper">
-                <div class="fuel-bar" style="width: 45%"></div>
+                <div class="fuel-bar" style="width: 92%"></div>
               </div>
-              <span class="telem-mini-value">48,200 kg (45%)</span>
+              <span class="telem-mini-value">96,400 kg (92%)</span>
+            </div>
+
+            <div class="telem-energy" id="energyPanel">
+              <span class="telem-label">ENERGY STATE</span>
+              <div class="energy-grid">
+                <div class="energy-item">
+                  <span class="energy-label">Total Energy</span>
+                  <span class="energy-value" id="energyTotal">2.79 GJ</span>
+                </div>
+                <div class="energy-item">
+                  <span class="energy-label">Glide Range</span>
+                  <span class="energy-value" id="glideRange">7.8 nm</span>
+                </div>
+              </div>
+              <div class="reach-status" id="reachStatus">
+                <div class="reach-item"><span class="reach-dot green"></span><span>Field: IN RANGE</span></div>
+                <div class="reach-item"><span class="reach-dot yellow"></span><span>ETSI: MARGINAL</span></div>
+                <div class="reach-item"><span class="reach-dot red"></span><span>EDDM: UNREACHABLE</span></div>
+              </div>
             </div>
           </div>
 
@@ -255,18 +275,19 @@
             </div>
             <div class="map-decision-badge" id="decisionBadge" style="display:none">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-              <span>PILOT SELECTS OPTION 1 - ETSI</span>
+              <span>XRL RECOMMENDS FIELD LANDING</span>
             </div>
             <div class="map-landed-badge" id="landedBadge" style="display:none">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2L2 22h20L12 2z" opacity="0"/><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></svg>
-              <span>LANDED SAFELY - ETSI RWY 07L</span>
+              <span>EMERGENCY LANDING SUCCESSFUL - ALL PAX SAFE</span>
             </div>
             <div class="map-overlay-bottomleft">
               <div class="map-legend">
                 <div class="legend-item"><span class="legend-line blue"></span> Flown Path</div>
-                <div class="legend-item"><span class="legend-line green"></span> Option 1: Airport</div>
-                <div class="legend-item"><span class="legend-line yellow"></span> Option 2: Divert</div>
+                <div class="legend-item"><span class="legend-line yellow"></span> Return ETSI (Marginal)</div>
+                <div class="legend-item"><span class="legend-line orange"></span> EDDM (Unreachable)</div>
                 <div class="legend-item"><span class="legend-line red"></span> Predicted Impact</div>
+                <div class="legend-item"><span class="legend-line cyan"></span> Glide Range</div>
               </div>
             </div>
           </div>
@@ -283,8 +304,8 @@
               <div class="opt-header">
                 <div class="opt-rank">#1</div>
                 <div class="opt-title-group">
-                  <span class="opt-title">Emergency Landing: ETSI</span>
-                  <span class="opt-subtitle">Ingolstadt-Manching Airfield</span>
+                  <span class="opt-title">Field Landing: Danube Flats</span>
+                  <span class="opt-subtitle">Agricultural terrain, zero population</span>
                 </div>
                 <div class="opt-badge recommended">RECOMMENDED</div>
                 <div class="opt-selected-tag" style="display:none">
@@ -296,19 +317,19 @@
                 <div class="opt-score-circle">
                   <svg viewBox="0 0 36 36" class="opt-score-svg">
                     <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                    <path class="score-fill green" stroke-dasharray="84, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="score-fill green" stroke-dasharray="87, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
                   </svg>
-                  <span class="opt-score-text">84</span>
+                  <span class="opt-score-text">87</span>
                 </div>
                 <div class="opt-metrics">
-                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill" style="width:92%"></div></div><span>92</span></div>
-                  <div class="metric-row"><span>Ground Safety</span><div class="metric-bar"><div class="metric-fill" style="width:100%"></div></div><span>100</span></div>
-                  <div class="metric-row"><span>Survivability</span><div class="metric-bar"><div class="metric-fill" style="width:89%"></div></div><span>89</span></div>
-                  <div class="metric-row"><span>Ethical Score</span><div class="metric-bar"><div class="metric-fill accent" style="width:88%"></div></div><span>88</span></div>
+                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill" style="width:89%"></div></div><span>89</span></div>
+                  <div class="metric-row"><span>Ground Risk</span><div class="metric-bar"><div class="metric-fill" style="width:100%"></div></div><span>100</span></div>
+                  <div class="metric-row"><span>Certainty</span><div class="metric-bar"><div class="metric-fill" style="width:95%"></div></div><span>95</span></div>
+                  <div class="metric-row"><span>Energy Margin</span><div class="metric-bar"><div class="metric-fill accent" style="width:85%"></div></div><span>85</span></div>
                 </div>
               </div>
               <div class="opt-rationale">
-                <strong>AI Rationale:</strong> Sufficient altitude and airspeed to reach ETSI runway 07L. Single-engine approach feasible. No populated areas in approach path. Wind 220/12kts favorable.
+                <strong>AI Rationale:</strong> 1.8nm straight-ahead, no turn required. Maximum energy conservation. Flat soft terrain, zero population below. Gear-up landing on agricultural ground. Mirrors US1549 decision: highest certainty wins. R = 0.4(89) + 0.3(100) + 0.2(85) + 0.1(95) = 91.1
               </div>
             </div>
 
@@ -317,28 +338,28 @@
               <div class="opt-header">
                 <div class="opt-rank">#2</div>
                 <div class="opt-title-group">
-                  <span class="opt-title">Divert to Munich: EDDM</span>
-                  <span class="opt-subtitle">Munich International Airport</span>
+                  <span class="opt-title">Return to ETSI</span>
+                  <span class="opt-subtitle">Ingolstadt-Manching, RWY 07L</span>
                 </div>
-                <div class="opt-badge alternate">ALTERNATE</div>
+                <div class="opt-badge alternate">MARGINAL</div>
               </div>
               <div class="opt-score-row">
                 <div class="opt-score-circle">
                   <svg viewBox="0 0 36 36" class="opt-score-svg">
                     <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                    <path class="score-fill yellow" stroke-dasharray="61, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="score-fill yellow" stroke-dasharray="52, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
                   </svg>
-                  <span class="opt-score-text">61</span>
+                  <span class="opt-score-text">52</span>
                 </div>
                 <div class="opt-metrics">
-                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill warn" style="width:68%"></div></div><span>68</span></div>
-                  <div class="metric-row"><span>Ground Safety</span><div class="metric-bar"><div class="metric-fill" style="width:95%"></div></div><span>95</span></div>
-                  <div class="metric-row"><span>Survivability</span><div class="metric-bar"><div class="metric-fill warn" style="width:55%"></div></div><span>55</span></div>
-                  <div class="metric-row"><span>Ethical Score</span><div class="metric-bar"><div class="metric-fill warn" style="width:60%"></div></div><span>60</span></div>
+                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill warn" style="width:62%"></div></div><span>62</span></div>
+                  <div class="metric-row"><span>Ground Risk</span><div class="metric-bar"><div class="metric-fill warn" style="width:35%"></div></div><span>35</span></div>
+                  <div class="metric-row"><span>Certainty</span><div class="metric-bar"><div class="metric-fill warn" style="width:40%"></div></div><span>40</span></div>
+                  <div class="metric-row"><span>Energy Margin</span><div class="metric-bar"><div class="metric-fill danger" style="width:28%"></div></div><span>28</span></div>
                 </div>
               </div>
               <div class="opt-rationale">
-                <strong>AI Rationale:</strong> EDDM reachable but marginal at current descent rate. Approach over suburban areas increases ground risk. Longer runway. Full emergency services available.
+                <strong>AI Rationale:</strong> 4.2nm behind, requires 180° turn losing ~800ft. Post-turn altitude 2,000ft for 4.2nm = effective L/D 2.8 (need 17:1). Approach crosses Ingolstadt city center (pop. 137,000). High undershoot risk over populated area.
               </div>
             </div>
 
@@ -347,28 +368,28 @@
               <div class="opt-header">
                 <div class="opt-rank">#3</div>
                 <div class="opt-title-group">
-                  <span class="opt-title">Controlled Field Landing</span>
-                  <span class="opt-subtitle">Agricultural zone, low population</span>
+                  <span class="opt-title">Divert to EDDM Munich</span>
+                  <span class="opt-subtitle">Munich International, 35nm south</span>
                 </div>
-                <div class="opt-badge lastresort">LAST RESORT</div>
+                <div class="opt-badge lastresort">UNREACHABLE</div>
               </div>
               <div class="opt-score-row">
                 <div class="opt-score-circle">
                   <svg viewBox="0 0 36 36" class="opt-score-svg">
                     <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
-                    <path class="score-fill red" stroke-dasharray="39, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="score-fill red" stroke-dasharray="11, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
                   </svg>
-                  <span class="opt-score-text">39</span>
+                  <span class="opt-score-text">11</span>
                 </div>
                 <div class="opt-metrics">
-                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill danger" style="width:24%"></div></div><span>24</span></div>
-                  <div class="metric-row"><span>Ground Safety</span><div class="metric-bar"><div class="metric-fill" style="width:98%"></div></div><span>98</span></div>
-                  <div class="metric-row"><span>Survivability</span><div class="metric-bar"><div class="metric-fill danger" style="width:15%"></div></div><span>15</span></div>
-                  <div class="metric-row"><span>Ethical Score</span><div class="metric-bar"><div class="metric-fill danger" style="width:35%"></div></div><span>35</span></div>
+                  <div class="metric-row"><span>Pax Safety</span><div class="metric-bar"><div class="metric-fill danger" style="width:8%"></div></div><span>8</span></div>
+                  <div class="metric-row"><span>Ground Risk</span><div class="metric-bar"><div class="metric-fill danger" style="width:12%"></div></div><span>12</span></div>
+                  <div class="metric-row"><span>Certainty</span><div class="metric-bar"><div class="metric-fill danger" style="width:5%"></div></div><span>5</span></div>
+                  <div class="metric-row"><span>Energy Margin</span><div class="metric-bar"><div class="metric-fill danger" style="width:0%"></div></div><span>0</span></div>
                 </div>
               </div>
               <div class="opt-rationale">
-                <strong>AI Rationale:</strong> Flat terrain with minimal structures. High structural damage probable. No civilian risk. Only viable if altitude loss exceeds recovery threshold for ETSI/EDDM approaches.
+                <strong>AI Rationale:</strong> 35nm south, glide range only 7.8nm. Energy deficit: 27nm. Aircraft would impact terrain ~28nm short of runway. EDDM has full ARFF services but is physically unreachable at current energy state.
               </div>
             </div>
           </div>
@@ -378,10 +399,10 @@
         <div class="cockpit-strip" id="cockpitStrip">
           <!-- Mini PFD -->
           <div class="strip-instrument strip-pfd">
-            <div class="strip-instrument-header">PFD <span class="pfd-fma" id="pfdFma">AP1 | FD | A/THR</span></div>
+            <div class="strip-instrument-header">PFD <span class="pfd-fma" id="pfdFma">AP1 | CLB | A/THR</span></div>
             <canvas id="pfdCanvas" class="pfd-canvas"></canvas>
             <div class="pfd-status-bar">
-              <span class="pfd-status-item" id="pfdMach">M 0.82</span>
+              <span class="pfd-status-item" id="pfdMach">M 0.33</span>
               <span class="pfd-status-item" id="pfdVs">V/S 0</span>
               <span class="pfd-status-item gear-status" id="pfdGear">GEAR UP</span>
               <span class="pfd-status-item flap-status" id="pfdFlap">FLAPS 0</span>
@@ -392,29 +413,29 @@
             <div class="strip-instrument-header">AERO-XRL ADVISORY <span class="xrl-status emergency" id="xrlStatusBadge" style="display:none">ACTIVE</span></div>
             <div class="xrl-alert-banner" id="xrlAlertBanner" style="display:none">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="#EF4444"><path d="M12 2L2 22h20L12 2zm0 7v6m0 4h.01"/></svg>
-              ENGINE 2 FAILURE / SINGLE ENGINE OPS
+              DUAL ENGINE FAILURE / NO THRUST AVAILABLE
             </div>
             <div class="xrl-options-compact" id="xrlOptionsCompact" style="display:none">
               <div class="xrl-opt recommended">
                 <span class="xrl-opt-rank">1</span>
-                <div class="xrl-opt-info"><span class="xrl-opt-name">EMERG LAND ETSI</span><span class="xrl-opt-detail">RWY 07L / 14 min / Score: 84</span></div>
+                <div class="xrl-opt-info"><span class="xrl-opt-name">FIELD LANDING</span><span class="xrl-opt-detail">Danube Flats / 1.8nm / Score: 87</span></div>
                 <span class="xrl-opt-tag rec">REC</span>
               </div>
               <div class="xrl-opt">
                 <span class="xrl-opt-rank">2</span>
-                <div class="xrl-opt-info"><span class="xrl-opt-name">DIVERT EDDM</span><span class="xrl-opt-detail">RWY 26L / 22 min / Score: 61</span></div>
-                <span class="xrl-opt-tag alt">ALT</span>
+                <div class="xrl-opt-info"><span class="xrl-opt-name">RETURN ETSI</span><span class="xrl-opt-detail">4.2nm / 180° turn / Score: 52</span></div>
+                <span class="xrl-opt-tag alt">MAR</span>
               </div>
               <div class="xrl-opt">
                 <span class="xrl-opt-rank">3</span>
-                <div class="xrl-opt-info"><span class="xrl-opt-name">FIELD LANDING</span><span class="xrl-opt-detail">Agri zone / 9 min / Score: 39</span></div>
-                <span class="xrl-opt-tag last">LST</span>
+                <div class="xrl-opt-info"><span class="xrl-opt-name">DIVERT EDDM</span><span class="xrl-opt-detail">35nm / Energy deficit / Score: 11</span></div>
+                <span class="xrl-opt-tag last">UNR</span>
               </div>
             </div>
             <div class="xrl-standby" id="xrlStandby">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5A6478" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
               <span>SYSTEM STANDBY</span>
-              <span class="xrl-standby-sub">Monitoring engine health telemetry</span>
+              <span class="xrl-standby-sub">Monitoring engine health and energy state</span>
             </div>
             <div class="xrl-sim-info" id="xrlSimInfo" style="display:none">
               <div class="sim-stat"><span>Sims Run</span><strong id="simCount">0</strong></div>
@@ -455,7 +476,7 @@
               </div>
             </div>
             <div class="nd-info-row">
-              <span>GS: 460kts</span><span>M: 0.82</span><span>WIND: 220/12</span>
+              <span>GS: 215kts</span><span>M: 0.33</span><span>WIND: 190/08</span>
             </div>
           </div>
         </div>
@@ -479,56 +500,56 @@
     <section id="simulation" class="section section-gradient">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow">PHYSICS ENGINE</span>
-          <h2 class="section-title">Simulation Backend</h2>
+          <span class="section-eyebrow">AIRBUS A350 INTEGRATION</span>
+          <h2 class="section-title">Simulation & Physics Engine</h2>
         </div>
 
         <div class="sim-grid reveal">
           <div class="sim-card">
             <div class="sim-card-header">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B0F0" stroke-width="1.5"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              <h4>Aerodynamic Modeling</h4>
+              <h4>A350 Aerodynamic Model</h4>
             </div>
             <div class="sim-specs">
-              <div class="sim-spec"><span>Model</span><strong>6-DOF A350-900</strong></div>
-              <div class="sim-spec"><span>Update Rate</span><strong>1000 Hz</strong></div>
-              <div class="sim-spec"><span>Envelope</span><strong>Full V-n diagram</strong></div>
+              <div class="sim-spec"><span>Aircraft</span><strong>A350-900 (Trent XWB)</strong></div>
+              <div class="sim-spec"><span>Glide L/D</span><strong>17:1 clean config</strong></div>
+              <div class="sim-spec"><span>Mass Model</span><strong>220,000 kg OEW+fuel</strong></div>
             </div>
           </div>
 
           <div class="sim-card">
             <div class="sim-card-header">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="1.5"><path d="M12 2L2 22h20L12 2zm0 7v6m0 4h.01"/></svg>
-              <h4>Failure Scenario Library</h4>
+              <h4>US1549 Scenario Engine</h4>
             </div>
             <div class="sim-specs">
-              <div class="sim-spec"><span>Failure Modes</span><strong>Engine, hydraulic, electrical</strong></div>
-              <div class="sim-spec"><span>Severity Levels</span><strong>5 tiers (ICAO scale)</strong></div>
-              <div class="sim-spec"><span>Scenario Focus</span><strong>Single-engine emergency</strong></div>
+              <div class="sim-spec"><span>Scenario</span><strong>Dual bird strike at 2,800 ft</strong></div>
+              <div class="sim-spec"><span>Reference</span><strong>US Airways 1549 FDR</strong></div>
+              <div class="sim-spec"><span>Decision Window</span><strong>208 seconds</strong></div>
             </div>
           </div>
 
           <div class="sim-card">
             <div class="sim-card-header">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-              <h4>Terrain & Population Data</h4>
+              <h4>Real-Time Energy Computer</h4>
             </div>
             <div class="sim-specs">
-              <div class="sim-spec"><span>Terrain</span><strong>30m SRTM</strong></div>
-              <div class="sim-spec"><span>Population</span><strong>WorldPop 100m</strong></div>
-              <div class="sim-spec"><span>Airport DB</span><strong>Global ICAO</strong></div>
+              <div class="sim-spec"><span>KE + PE</span><strong>E = mgh + 0.5mv²</strong></div>
+              <div class="sim-spec"><span>Glide Range</span><strong>h × L/D ÷ 6,076</strong></div>
+              <div class="sim-spec"><span>Reachability</span><strong>Haversine distance</strong></div>
             </div>
           </div>
 
           <div class="sim-card">
             <div class="sim-card-header">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.5"><path d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-              <h4>Impact Energy Analysis</h4>
+              <h4>Airbus FBW Architecture</h4>
             </div>
             <div class="sim-specs">
-              <div class="sim-spec"><span>KE at M0.4</span><strong>2.8 GJ critical</strong></div>
-              <div class="sim-spec"><span>KE gear-down</span><strong>0.4 GJ survivable</strong></div>
-              <div class="sim-spec"><span>Standard</span><strong>MIL-STD-1290A</strong></div>
+              <div class="sim-spec"><span>Flight Computers</span><strong>ELAC / SEC / FAC</strong></div>
+              <div class="sim-spec"><span>XRL Module</span><strong>Advisory compute lane</strong></div>
+              <div class="sim-spec"><span>Integration</span><strong>ARINC 429 data bus</strong></div>
             </div>
           </div>
         </div>
@@ -611,8 +632,13 @@
       <div class="container">
         <div class="cta-content reveal">
           <span class="section-eyebrow">AIRBUS FLY YOUR IDEAS 2026</span>
-          <h2 class="cta-title">Trustworthy AI<br>for the Cockpit</h2>
-          <p class="cta-subtitle">Making reinforcement learning transparent enough for safety-critical aviation decisions.</p>
+          <h2 class="cta-title">Designed for Airbus.<br>Built for Safety.</h2>
+          <p class="cta-subtitle">XRL integrates with the A350's fly-by-wire architecture as an advisory compute module, enhancing Airbus's industry-leading safety record with transparent, explainable AI decision support.</p>
+          <div class="cta-airbus-facts">
+            <div class="cta-fact"><strong>A350 FBW</strong><span>ELAC / SEC / FAC + XRL lane</span></div>
+            <div class="cta-fact"><strong>EASA AI 2.0</strong><span>Regulatory alignment target</span></div>
+            <div class="cta-fact"><strong>Pilot Authority</strong><span>Always advisory, never override</span></div>
+          </div>
           <a href="#live-flight" class="btn-secondary">Replay Simulation</a>
         </div>
       </div>
